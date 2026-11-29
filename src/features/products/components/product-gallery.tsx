@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -53,32 +54,59 @@ export function ProductGallery({ images, productName }: { images: string[]; prod
         ))}
       </Swiper>
 
-      <Swiper
-        modules={[A11y, Autoplay, Thumbs]}
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
-        watchOverflow
-        slidesPerView={1}
-        spaceBetween={12}
-        thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
-        a11y={{ containerMessage: t("productImages", { name: productName }) }}
-        onSwiper={setMainSwiper}
-        onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
-        className="h-[430px] w-full overflow-hidden rounded-2xl border border-[#ecf0f3] bg-white sm:h-[500px]"
-      >
-        {images.map((image, index) => (
-          <SwiperSlide key={`main-${image}`} className="relative h-[430px] sm:h-[500px]">
-            <Image
-              src={image}
-              alt={index === 0 ? productName : t("imageAlt", { name: productName, index: index + 1 })}
-              fill
-              unoptimized
-              priority={index === 0}
-              sizes="(min-width: 1024px) 590px, 90vw"
-              className="object-contain p-8 sm:p-16"
-            />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <div className="relative min-w-0">
+        <Swiper
+          modules={[A11y, Autoplay, Thumbs]}
+          autoplay={{ delay: 5000, disableOnInteraction: false }}
+          loop={images.length > 1}
+          watchOverflow
+          slidesPerView={1}
+          spaceBetween={12}
+          thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
+          a11y={{ containerMessage: t("productImages", { name: productName }) }}
+          onSwiper={setMainSwiper}
+          onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
+          className="h-[430px] w-full overflow-hidden rounded-2xl border border-[#ecf0f3] bg-white sm:h-[500px]"
+        >
+          {images.map((image, index) => (
+            <SwiperSlide key={`main-${image}`} className="relative h-[430px] sm:h-[500px]">
+              <Image
+                src={image}
+                alt={index === 0 ? productName : t("imageAlt", { name: productName, index: index + 1 })}
+                fill
+                unoptimized
+                priority={index === 0}
+                sizes="(min-width: 1024px) 590px, 90vw"
+                className="object-contain p-8 sm:p-16"
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        {images.length > 1 ? (
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={t("previousImage")}
+              onClick={() => mainSwiper?.slidePrev()}
+              className="absolute left-4 top-1/2 z-10 size-10 -translate-y-1/2 rounded-full border-[#e3e8ee] bg-white/90 text-[#164990] shadow-md hover:bg-white"
+            >
+              <ArrowLeft2 className="size-5" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={t("nextImage")}
+              onClick={() => mainSwiper?.slideNext()}
+              className="absolute right-4 top-1/2 z-10 size-10 -translate-y-1/2 rounded-full border-[#e3e8ee] bg-white/90 text-[#164990] shadow-md hover:bg-white"
+            >
+              <ArrowRight2 className="size-5" aria-hidden="true" />
+            </Button>
+          </>
+        ) : null}
+      </div>
     </section>
   );
 }

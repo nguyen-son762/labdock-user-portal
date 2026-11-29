@@ -115,13 +115,15 @@ export function ProfileAvatarDialog({ children }: { children: ReactNode }) {
           />
         </div>
         {file ? (
-          <div className="rounded-lg border border-[#5965b3] p-4">
-            <div className="flex items-start gap-3">
+          <div className="w-full min-w-0 overflow-hidden rounded-lg border border-[#5965b3] p-4">
+            <div className="flex min-w-0 items-start gap-3">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f0f1fb] text-[#5965b3]">
                 <Gallery className="size-4" aria-hidden="true" />
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-[#051a50]">{file.name}</p>
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <p className="block w-full truncate text-sm font-medium text-[#051a50]" title={file.name}>
+                  {file.name}
+                </p>
                 <p className="text-sm text-[#73798f]">{Math.ceil(file.size / 1024)} KB</p>
               </div>
               <Button

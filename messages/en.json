@@ -788,6 +788,8 @@
     "paymentMethods": "Accepted payment methods",
     "gallery": "{name} gallery",
     "viewImage": "View product image {index}",
+    "previousImage": "Previous product image",
+    "nextImage": "Next product image",
     "quoteDescription": "Contact our team for a tailored quotation.",
     "quoteAction": "Request a quote",
     "quoteCardDescription": "Get custom pricing for bulk orders and recurring laboratory purchases.",

@@ -788,6 +788,8 @@
     "paymentMethods": "Phương thức thanh toán được chấp nhận",
     "gallery": "Thư viện ảnh {name}",
     "viewImage": "Xem ảnh sản phẩm {index}",
+    "previousImage": "Ảnh sản phẩm trước",
+    "nextImage": "Ảnh sản phẩm tiếp theo",
     "quoteDescription": "Liên hệ đội ngũ của chúng tôi để nhận báo giá phù hợp.",
     "quoteAction": "Yêu cầu báo giá",
     "quoteCardDescription": "Nhận giá ưu đãi cho đơn hàng số lượng lớn và nhu cầu mua định kỳ.",
