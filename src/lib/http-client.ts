@@ -21,6 +21,32 @@ export const httpClient = axios.create({
   },
 });
 
+export async function refreshAuthSession(): Promise<void> {
+  const refreshToken = authTokenStore.getRefreshToken();
+  if (!refreshToken) throw new axios.CanceledError("There is no active refresh token.");
+
+  const version = authTokenStore.getSessionVersion();
+  if (!refreshFlight || refreshFlight.version !== version) {
+    const promise = httpClient
+      .post<unknown>("/auth/refresh", { refreshToken })
+      .then((response) => {
+        if (authTokenStore.getSessionVersion() !== version)
+          throw new axios.CanceledError("The account session changed.");
+        authTokenStore.set(response.data, { preserveSession: true });
+      })
+      .catch((refreshError: unknown) => {
+        if (authTokenStore.getSessionVersion() === version) authTokenStore.clear();
+        return Promise.reject(refreshError);
+      })
+      .finally(() => {
+        if (refreshFlight?.promise === promise) refreshFlight = null;
+      });
+    refreshFlight = { version, promise };
+  }
+
+  await refreshFlight.promise;
+}
+
 httpClient.interceptors.request.use((request) => {
   const sessionRequest: SessionRequestConfig = request;
   const accessToken = authTokenStore.getAccessToken();
@@ -82,28 +108,8 @@ httpClient.interceptors.response.use(
     }
 
     request._labdockRetried = true;
-    const version = authTokenStore.getSessionVersion();
-
-    if (!refreshFlight || refreshFlight.version !== version) {
-      const promise = httpClient
-        .post<unknown>("/auth/refresh", { refreshToken })
-        .then((response) => {
-          if (authTokenStore.getSessionVersion() !== version)
-            throw new axios.CanceledError("The account session changed.");
-          authTokenStore.set(response.data, { preserveSession: true });
-        })
-        .catch((refreshError: unknown) => {
-          if (authTokenStore.getSessionVersion() === version) authTokenStore.clear();
-          return Promise.reject(refreshError);
-        })
-        .finally(() => {
-          if (refreshFlight?.promise === promise) refreshFlight = null;
-        });
-      refreshFlight = { version, promise };
-    }
-
     try {
-      await refreshFlight.promise;
+      await refreshAuthSession();
       return await httpClient.request(request);
     } catch {
       return Promise.reject(error);
