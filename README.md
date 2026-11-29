@@ -247,7 +247,9 @@ Request dùng native `fetch` phía Server. Nếu không có access token, Next D
 
 `GET /cart` là dữ liệu riêng theo phiên đăng nhập, được gọi phía Client qua axios instance chung để tự gắn Bearer token và dùng refresh-token single-flight. `useCartQuery` truyền AbortSignal, giữ kết quả tại private React Query key `['cart', 'detail']` trong 30 giây và Cache bị xóa khi logout hoặc phiên hết hạn.
 
-Response được validate bằng `cartResponseSchema` trước khi map các field transport (`productName`, `sku`, `variantId`, `productId`, `currency`, `lineTotal`, `stockQty`) sang model mà Cart, Checkout và header đang dùng. Cart UI giới hạn quantity theo `stockQty` và format theo currency của item. Hiện chỉ `GET /cart` dùng backend; add, update và remove vẫn dùng implementation local hiện có cho đến khi có contract endpoint tương ứng.
+Response được validate bằng `cartResponseSchema`; Cart, Checkout và header dùng các field transport (`productName`, `sku`, `variantId`, `productId`, `currency`, `lineTotal`, `stockQty`). Cart UI giới hạn quantity theo `stockQty` và format theo currency của item. Thêm, cập nhật và xóa lần lượt dùng `POST /cart/items`, `PATCH /cart/items/{id}` và `DELETE /cart/items/{id}` qua hàng đợi ghi chung, không tự retry.
+
+Khi đổi option, nếu PATCH trả thành công nhưng vẫn giữ variant cũ, service thêm variant mới với số lượng đang chọn rồi mới xóa dòng cũ. Nếu xóa thất bại, service hoàn tác phần vừa thêm; hook tải lại cart khi có lỗi để đồng bộ với backend. Các bước ghi kiểm tra phiên đăng nhập trước khi tiếp tục. Cache và ID của dòng được chọn cập nhật theo kết quả mới để giá, báo giá và link checkout dùng đúng item.
 
 ### Checkout sessions
 

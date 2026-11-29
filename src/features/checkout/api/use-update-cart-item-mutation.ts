@@ -7,6 +7,8 @@ export function useUpdateCartItemMutation() {
   return useMutation({
     mutationFn: cartService.update,
     retry: false,
+    onMutate: () => queryClient.cancelQueries({ queryKey: cartQueryKeys.detail(), exact: true }),
     onSuccess: (items) => queryClient.setQueryData(cartQueryKeys.detail(), items),
+    onError: () => queryClient.invalidateQueries({ queryKey: cartQueryKeys.detail() }),
   });
 }

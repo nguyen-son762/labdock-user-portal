@@ -101,6 +101,34 @@ it("keeps the previous option and displays an error when the API rejects the cha
 
   expect(await screen.findByRole("alert")).toHaveTextContent("We could not update this item. Please try again.");
   expect(select).toHaveTextContent("Size: 1 L");
+  await waitFor(() => expect(cartService.get).toHaveBeenCalledTimes(2));
+});
+
+it("keeps an explicitly checked line selected when changing its option creates a new cart item", async () => {
+  const user = userEvent.setup();
+  const replacement = { ...item, id: "new-cart-item", variantId: variants[1]!.id, sku: "BEAKER-2L", unitPrice: 50 };
+  vi.spyOn(cartService, "update").mockResolvedValue([replacement]);
+  const quoteSpy = vi.spyOn(cartService, "quote");
+  renderWithProviders(<CartScreen />);
+  const checkbox = await screen.findByRole("checkbox", { name: /select beakers/i });
+  await user.click(checkbox);
+  await user.click(checkbox);
+  await user.click(screen.getByRole("combobox", { name: /option for beakers/i }));
+  await user.click(screen.getByRole("option", { name: "Size: 2 L" }));
+
+  await waitFor(() =>
+    expect(screen.getByRole("combobox", { name: /option for beakers/i })).toHaveTextContent("Size: 2 L"),
+  );
+  expect(screen.getByRole("checkbox", { name: /select beakers/i })).toBeChecked();
+  expect(screen.getByRole("link", { name: "Proceed to checkout" })).toHaveAttribute(
+    "href",
+    "/checkout?items=new-cart-item",
+  );
+  expect(screen.getByRole("link", { name: "Request for quote" })).toHaveAttribute(
+    "href",
+    "/request-quote?items=new-cart-item",
+  );
+  expect(quoteSpy).toHaveBeenCalledWith({ cartItemIds: [replacement.id] }, expect.anything());
 });
 
 it("CART-002 shows the empty cart after loading an empty response", async () => {

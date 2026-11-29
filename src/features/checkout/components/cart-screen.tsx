@@ -28,6 +28,21 @@ export function CartScreen({ forceEmpty = false }: { forceEmpty?: boolean }) {
     selection === null ? items.map(({ id }) => id) : selection.filter((id) => items.some((item) => item.id === id));
   const selectedItems = items.filter((item) => selectedIds.includes(item.id));
 
+  function handleVariantChange(itemId: string, variantId: string, quantity: number) {
+    updateCart.mutate(
+      { itemId, variantId, quantity },
+      {
+        onSuccess: (updatedItems) => {
+          const replacement = updatedItems.find((item) => item.variantId === variantId);
+          if (!replacement) return;
+          setSelection((current) =>
+            current === null ? null : [...new Set(current.map((id) => (id === itemId ? replacement.id : id)))],
+          );
+        },
+      },
+    );
+  }
+
   if (forceEmpty || (cartQuery.isSuccess && items.length === 0)) return <EmptyCartScreen />;
 
   if (cartQuery.isPending) {
@@ -68,7 +83,7 @@ export function CartScreen({ forceEmpty = false }: { forceEmpty?: boolean }) {
                   : undefined
             }
             onQuantityChange={(itemId, quantity) => updateCart.mutate({ itemId, quantity })}
-            onVariantChange={(itemId, variantId, quantity) => updateCart.mutate({ itemId, variantId, quantity })}
+            onVariantChange={handleVariantChange}
             onRemove={(itemId) => removeCart.mutate({ itemId })}
           />
           <CartOrderSummary items={selectedItems} />
