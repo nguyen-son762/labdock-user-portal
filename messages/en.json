@@ -531,6 +531,7 @@
     "returnToCartError": "We could not load your cart. Please return to cart and try again.",
     "product": "Product",
     "price": "Price",
+    "unitPrice": "Unit price",
     "quantity": "Qty",
     "option": "Option",
     "categoryNumber": "Category no.: {number}",

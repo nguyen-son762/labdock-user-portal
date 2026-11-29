@@ -80,11 +80,6 @@ function CategoryColumn({ categories, depth, activeCategoryId, onActivate, onExp
               )}
               <span className="min-w-0 flex-1 text-left">
                 <span className="block leading-5">{category.name}</span>
-                {category.productCount !== undefined ? (
-                  <span className="block text-[11px] font-normal text-[#868da5]">
-                    {t("categoryProductCount", { count: category.productCount })}
-                  </span>
-                ) : null}
               </span>
             </Link>
             {hasChildren ? (

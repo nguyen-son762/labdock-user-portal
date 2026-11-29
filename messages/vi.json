@@ -531,6 +531,7 @@
     "returnToCartError": "Không thể tải giỏ hàng. Vui lòng quay lại giỏ hàng và thử lại.",
     "product": "Sản phẩm",
     "price": "Giá",
+    "unitPrice": "Đơn giá",
     "quantity": "SL",
     "option": "Tùy chọn",
     "categoryNumber": "Mã danh mục: {number}",
