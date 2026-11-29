@@ -13,9 +13,28 @@ export type AuthTokens = z.infer<typeof authTokensSchema>;
 
 let tokens: AuthTokens | null = null;
 let sessionVersion = 0;
-const clearListeners = new Set<() => void>();
 const refreshListeners = new Set<() => void>();
 const sessionChangeListeners = new Set<() => void>();
+const clearListeners = new Set<() => void>();
+const sessionChangeStorageKey = "labdock:auth-session-change";
+
+function notifySessionChange(): void {
+  sessionChangeListeners.forEach((listener) => listener());
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.setItem(sessionChangeStorageKey, `${Date.now()}-${Math.random()}`);
+  } catch {
+    // Session changes still update the current tab when browser storage is unavailable.
+  }
+}
+
+function handleOtherTabSessionChange(event: StorageEvent): void {
+  if (event.key !== sessionChangeStorageKey || event.newValue === null) return;
+  tokens = null;
+  sessionVersion += 1;
+  sessionChangeListeners.forEach((listener) => listener());
+}
 
 function readCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
@@ -92,7 +111,7 @@ export const authTokenStore = {
     if (!options.preserveSession) sessionVersion += 1;
     persistTokens(tokens);
     if (options.preserveSession) refreshListeners.forEach((listener) => listener());
-    else sessionChangeListeners.forEach((listener) => listener());
+    else notifySessionChange();
     return tokens;
   },
 
@@ -103,7 +122,7 @@ export const authTokenStore = {
     clearPersistedTokens();
     if (hadTokens) {
       clearListeners.forEach((listener) => listener());
-      sessionChangeListeners.forEach((listener) => listener());
+      notifySessionChange();
     }
   },
 
@@ -125,18 +144,26 @@ export const authTokenStore = {
     return { expiresAt: restoredTokens.expiresAt, mustChangePassword: restoredTokens.mustChangePassword };
   },
 
-  onClear(listener: () => void): () => void {
-    clearListeners.add(listener);
-    return () => clearListeners.delete(listener);
-  },
-
   onRefresh(listener: () => void): () => void {
     refreshListeners.add(listener);
     return () => refreshListeners.delete(listener);
   },
 
+  onClear(listener: () => void): () => void {
+    clearListeners.add(listener);
+    return () => clearListeners.delete(listener);
+  },
+
   onSessionChange(listener: () => void): () => void {
+    if (typeof window !== "undefined" && sessionChangeListeners.size === 0) {
+      window.addEventListener("storage", handleOtherTabSessionChange);
+    }
     sessionChangeListeners.add(listener);
-    return () => sessionChangeListeners.delete(listener);
+    return () => {
+      sessionChangeListeners.delete(listener);
+      if (typeof window !== "undefined" && sessionChangeListeners.size === 0) {
+        window.removeEventListener("storage", handleOtherTabSessionChange);
+      }
+    };
   },
 };

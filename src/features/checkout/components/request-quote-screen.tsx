@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Alert } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { createUuid } from "@/lib/uuid";
+import { getApiErrorMessage } from "@/lib/api-error";
 
 import { useCartQuery } from "../api/use-cart-query";
 import { useRemoveCartItemMutation } from "../api/use-remove-cart-item-mutation";
@@ -23,6 +23,7 @@ import { QuoteContactForm } from "./quote-contact-form";
 export function RequestQuoteScreen({ initialItemIds }: { initialItemIds?: string[] }) {
   const tHeader = useTranslations("Header");
   const t = useTranslations("Checkout");
+  const tApiErrors = useTranslations("ApiErrors");
   const router = useRouter();
   const cartQuery = useCartQuery();
   const updateCart = useUpdateCartItemMutation();
@@ -35,11 +36,11 @@ export function RequestQuoteScreen({ initialItemIds }: { initialItemIds?: string
     selection === null ? items.map(({ id }) => id) : selection.filter((id) => items.some((item) => item.id === id));
 
   const handleSubmit = (contact: QuoteContactValues) => {
-    if (submitQuote.isPending || selectedIds.length === 0) return;
+    if (submitQuote.isPending || submitQuote.isSuccess || selectedIds.length === 0) return;
     submitQuote.mutate(
-      { contact, itemIds: selectedIds, idempotencyKey: createUuid() },
+      { contact, itemIds: selectedIds },
       {
-        onSuccess: ({ reference }) => router.push(`/request-quote/success?reference=${encodeURIComponent(reference)}`),
+        onSuccess: ({ rfqNumber }) => router.push(`/request-quote/success?reference=${encodeURIComponent(rfqNumber)}`),
       },
     );
   };
@@ -93,9 +94,9 @@ export function RequestQuoteScreen({ initialItemIds }: { initialItemIds?: string
             pending={submitQuote.isPending}
             error={
               selectedIds.length === 0
-                ? "Select at least one product to request a quote."
+                ? t("selectQuoteItems")
                 : submitQuote.isError
-                  ? "We could not submit your request. Please try again."
+                  ? getApiErrorMessage(submitQuote.error, tApiErrors, { preferDetail: true })
                   : undefined
             }
           />

@@ -66,7 +66,7 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
               </span>
             </span>
             <span className="flex flex-col text-left leading-none">
-              <span className="text-[13px] leading-[17px]">{t("orders")}</span>
+              <span className="text-[13px] leading-[17px]">{t("cart")}</span>
               <strong className="whitespace-nowrap text-sm leading-[18px]">
                 {formatCurrency(totals.subtotal, items[0]?.currency)}
               </strong>
@@ -84,13 +84,6 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
           <nav aria-label={checkoutT("cartShortcuts")} className="flex items-center gap-4">
             <Link href="/cart" onClick={closePopover} className="text-xs font-semibold text-[#164990] hover:underline">
               {checkoutT("viewCart")}
-            </Link>
-            <Link
-              href="/orders"
-              onClick={closePopover}
-              className="text-xs font-semibold text-[#164990] hover:underline"
-            >
-              {checkoutT("viewOrders")}
             </Link>
           </nav>
         </div>

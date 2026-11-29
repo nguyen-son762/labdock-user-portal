@@ -1,6 +1,6 @@
 "use client";
 
-import { Logout, ProfileCircle } from "iconsax-reactjs";
+import { DocumentText, Logout, ProfileCircle, ReceiptText } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -75,6 +75,18 @@ export function HeaderAccountMenu({ account, compact = false }: HeaderAccountMen
             <Link href="/profile" onClick={() => setOpen(false)}>
               <ProfileCircle className="size-4" aria-hidden="true" />
               {t("profile")}
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" className="h-10 w-full justify-start rounded-lg px-3 font-medium">
+            <Link href="/orders" onClick={() => setOpen(false)}>
+              <ReceiptText className="size-4" aria-hidden="true" />
+              {t("myOrders")}
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" className="h-10 w-full justify-start rounded-lg px-3 font-medium">
+            <Link href="/rfqs" onClick={() => setOpen(false)}>
+              <DocumentText className="size-4" aria-hidden="true" />
+              {t("myRfqs")}
             </Link>
           </Button>
           <Button

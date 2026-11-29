@@ -71,7 +71,7 @@ function AccountSummary({ account }: { account?: HeaderAccount }) {
   );
 }
 
-function OrderSummary() {
+function CartSummary() {
   const t = useTranslations("Header");
 
   return (
@@ -89,7 +89,7 @@ function OrderSummary() {
         </span>
       </span>
       <span className="flex flex-col text-left leading-none">
-        <span className="text-[13px] leading-[17px]">{t("orders")}</span>
+        <span className="text-[13px] leading-[17px]">{t("cart")}</span>
         <strong className="whitespace-nowrap text-sm leading-[18px]">S$200.00</strong>
       </span>
     </Link>
@@ -234,7 +234,7 @@ export function MainHeader({
 
           <div className="ml-2.5 hidden items-center gap-2 min-[1380px]:flex">
             {accountContent ?? <AccountSummary account={account} />}
-            {isAuthenticated ? (cartContent ?? <OrderSummary />) : null}
+            {isAuthenticated ? (cartContent ?? <CartSummary />) : null}
           </div>
 
           <div className="ml-auto flex min-w-0 items-center gap-2 min-[1380px]:hidden">

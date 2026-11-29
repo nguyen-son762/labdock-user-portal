@@ -10,6 +10,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 import { createQuoteContactSchema, type QuoteContactValues } from "../schemas/quote.schema";
 
@@ -30,7 +31,8 @@ export function QuoteContactForm({ onSubmit, pending, error }: QuoteContactFormP
       phone: "",
       email: "",
       companyName: "",
-      region: "Singapore",
+      region: "",
+      message: "",
     },
   });
 
@@ -132,16 +134,22 @@ export function QuoteContactForm({ onSubmit, pending, error }: QuoteContactFormP
             name="region"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("region")}</FormLabel>
+                <FormLabel>{t("region")} *</FormLabel>
                 <FormControl>
-                  <CountrySelect
-                    {...field}
-                    onValueChange={field.onChange}
-                    valueFormat="name"
-                    countryCodes={["SG", "VN"]}
-                    placeholder={t("selectRegion")}
-                    className="bg-white"
-                  />
+                  <Input autoComplete="address-level1" className="bg-white" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("quoteMessage")}</FormLabel>
+                <FormControl>
+                  <Textarea className="bg-white" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

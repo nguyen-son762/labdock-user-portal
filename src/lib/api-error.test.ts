@@ -32,6 +32,7 @@ describe.each([
       config: { headers: new axios.AxiosHeaders() },
     });
     expect(getApiErrorMessage(error, t)).toBe(messages.ApiErrors.unavailable);
+    expect(getApiErrorMessage(error, t, { preferDetail: true })).toBe(messages.ApiErrors.unavailable);
   });
 
   it.each([
@@ -60,6 +61,7 @@ describe.each([
       config: { headers: new axios.AxiosHeaders() },
     });
     expect(getApiErrorMessage(error, t)).toBe("Message");
+    expect(getApiErrorMessage(error, t, { preferDetail: true })).toBe("Detail");
     expect(getApiErrorMessage(new Error("private error"), t)).toBe(messages.ApiErrors.unknown);
     expect(getApiErrorMessage(new axios.CanceledError(), t)).toBe(messages.ApiErrors.canceled);
     expect(getApiErrorMessage(new axios.AxiosError("network"), t)).toBe(messages.ApiErrors.unavailable);

@@ -31,7 +31,7 @@ export function QuoteSuccessScreen() {
           href="/rfqs"
           className="mt-5 rounded text-sm font-semibold text-[#164990] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990]"
         >
-          View submitted RFQs
+          {t("viewSubmittedRfqs")}
         </Link>
       </div>
     </section>

@@ -20,13 +20,21 @@ const statusMessageKeys: Readonly<Partial<Record<number, ApiErrorStatusMessageKe
 
 type ApiErrorMessageKey = ApiErrorStatusMessageKey | "unknown" | "canceled" | "unavailable";
 
-export function getApiErrorMessage(error: unknown, translate: (key: ApiErrorMessageKey) => string): string {
+export function getApiErrorMessage(
+  error: unknown,
+  translate: (key: ApiErrorMessageKey) => string,
+  options: { preferDetail?: boolean } = {},
+): string {
   if (!axios.isAxiosError(error)) {
     return translate("unknown");
   }
 
   const payload = apiErrorPayloadSchema.safeParse(error.response?.data);
   const status = error.response?.status;
+
+  if (options.preferDetail && payload.success && payload.data.detail && status !== undefined && status < 500) {
+    return payload.data.detail;
+  }
 
   if (payload.success && payload.data.message && status !== undefined && status < 500) {
     return payload.data.message;

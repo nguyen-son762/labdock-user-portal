@@ -22,16 +22,16 @@ describe("CartHeaderPopover", () => {
     expect(await screen.findByRole("button", { name: "Cart with 1 products" })).toBeInTheDocument();
   });
 
-  it("opens the cart shortcuts from the compact mobile trigger and closes after navigating", async () => {
+  it("shows only the cart shortcut from the compact mobile trigger and closes after navigating", async () => {
     vi.spyOn(cartService, "get").mockResolvedValue(checkoutItems);
     const user = userEvent.setup();
     renderWithProviders(<CartHeaderPopover variant="compact" />);
 
     await user.click(await screen.findByRole("button", { name: "Cart, 2 items" }));
     expect(screen.getByRole("link", { name: "View cart" })).toHaveAttribute("href", "/cart");
-    expect(screen.getByRole("link", { name: "View orders" })).toHaveAttribute("href", "/orders");
+    expect(screen.queryByRole("link", { name: "View orders" })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: "View orders" }));
+    await user.click(screen.getByRole("link", { name: "View cart" }));
     await waitFor(() => expect(screen.queryByRole("link", { name: "View cart" })).not.toBeInTheDocument());
   });
 });

@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 import { defaultValidationTranslator, type ValidationTranslator } from "@/i18n/validation";
+import type { RfqDetail } from "@/features/rfqs";
+
+import { cartApiItemSchema } from "./cart.schema";
 
 export function createQuoteContactSchema(t: ValidationTranslator = defaultValidationTranslator) {
   return z.object({
@@ -16,7 +19,8 @@ export function createQuoteContactSchema(t: ValidationTranslator = defaultValida
       .trim()
       .max(100, t("companyMaxLength", { max: 100 }))
       .optional(),
-    region: z.string().min(1, t("regionRequired")),
+    region: z.string().trim().min(1, t("regionRequired")),
+    message: z.string().trim().optional(),
   });
 }
 
@@ -24,12 +28,19 @@ export const quoteContactSchema = createQuoteContactSchema();
 
 export const submitQuoteInputSchema = z.object({
   contact: quoteContactSchema,
-  itemIds: z.array(z.string().min(1)).min(1, "Select at least one product."),
-  idempotencyKey: z.uuid(),
+  itemIds: z.array(cartApiItemSchema.shape.id).min(1),
 });
 
-export const quoteSubmissionSchema = z.object({ reference: z.string().min(1), status: z.literal("submitted") });
+export const submitQuoteRequestSchema = z.object({
+  cartItemIds: submitQuoteInputSchema.shape.itemIds,
+  message: z.string().trim(),
+  fullName: z.string().trim().min(2),
+  phone: z.string().regex(/^\+[1-9]\d{7,14}$/),
+  email: z.email(),
+  companyName: z.string().trim(),
+  region: z.string().trim().min(1),
+});
 
 export type QuoteContactValues = z.infer<typeof quoteContactSchema>;
 export type SubmitQuoteInput = z.infer<typeof submitQuoteInputSchema>;
-export type QuoteSubmission = z.infer<typeof quoteSubmissionSchema>;
+export type QuoteSubmission = RfqDetail;
