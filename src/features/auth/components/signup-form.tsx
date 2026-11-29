@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 
 import { getApiErrorMessage } from "@/lib/api-error";
 
+import { useLoginMutation } from "../api/use-login-mutation";
 import { useCompleteSignupMutation, useSignupMutation, useVerifySignupMutation } from "../api/use-signup-mutation";
 import {
   createPasswordSchema,
@@ -14,15 +15,23 @@ import {
   createVerificationSchema,
   type PasswordValues,
   type SignupChallenge,
+  type SignupCompletion,
   type SignupValues,
   type VerificationValues,
 } from "../schemas/signup.schema";
 import { AuthStepper } from "./auth-stepper";
 import { SignupAccountForm } from "./signup-account-form";
 import { SignupPasswordForm } from "./signup-password-form";
+import { SignupSignIn } from "./signup-sign-in";
 import { SignupVerificationForm } from "./signup-verification-form";
+import { SignupWelcome } from "./signup-welcome";
 
-type SignupFlowState = { step: 1 } | { step: 2; challenge: SignupChallenge } | { step: 3; challengeId: string };
+type SignupFlowState =
+  | { step: 1 }
+  | { step: 2; challenge: SignupChallenge }
+  | { step: 3; challengeId: string }
+  | { step: "signIn"; completion: SignupCompletion }
+  | { step: "welcome"; completion: SignupCompletion };
 
 export function SignupForm() {
   const tErrors = useTranslations("ApiErrors");
@@ -38,6 +47,7 @@ export function SignupForm() {
   const signupMutation = useSignupMutation();
   const verifyMutation = useVerifySignupMutation();
   const completeMutation = useCompleteSignupMutation();
+  const loginMutation = useLoginMutation();
   const accountForm = useForm<SignupValues>({
     resolver: zodResolver(createSignupSchema(tValidation)),
     defaultValues: {
@@ -81,13 +91,50 @@ export function SignupForm() {
   }
 
   function submitPassword(values: PasswordValues) {
-    if (flow.step !== 3) return;
-    completeMutation.mutate({ challengeId: flow.challengeId, ...values });
+    if (flow.step !== 3 || completeMutation.isPending) return;
+    completeMutation.mutate(
+      { challengeId: flow.challengeId, ...values },
+      {
+        onSuccess: (completion) => {
+          passwordForm.reset(values);
+          setFlow({ step: "signIn", completion });
+          signIn(completion, values.password);
+        },
+      },
+    );
+  }
+
+  function signIn(completion: SignupCompletion, password: string) {
+    if (loginMutation.isPending) return;
+    loginMutation.mutate(
+      { email: accountForm.getValues("email"), password },
+      {
+        onSuccess: () => {
+          passwordForm.reset({ password: "", confirmPassword: "" });
+          completeMutation.reset();
+          loginMutation.reset();
+          setFlow({ step: "welcome", completion });
+        },
+      },
+    );
   }
 
   async function resendVerification(): Promise<void> {
     const challenge = await signupMutation.mutateAsync(accountForm.getValues());
     setFlow({ step: 2, challenge });
+  }
+
+  if (flow.step === "welcome") {
+    return <SignupWelcome email={flow.completion.email} />;
+  }
+
+  if (flow.step === "signIn") {
+    return (
+      <SignupSignIn
+        pending={loginMutation.isPending}
+        onRetry={() => signIn(flow.completion, passwordForm.getValues("password"))}
+      />
+    );
   }
 
   if (flow.step === 1) {

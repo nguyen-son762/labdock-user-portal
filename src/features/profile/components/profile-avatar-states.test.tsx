@@ -16,7 +16,10 @@ async function openAvatar() {
 it.each([
   ["PRO-043", "image/png", 1024, true],
   ["PRO-044", "image/jpeg", 1048576, true],
-  ["PRO-045", "image/png", 1048577, false],
+  ["above former limit", "image/png", 1048577, true],
+  ["PNG at limit", "image/png", 10 * 1024 * 1024, true],
+  ["JPEG at limit", "image/jpeg", 10 * 1024 * 1024, true],
+  ["PRO-045", "image/png", 10 * 1024 * 1024 + 1, false],
   ["PRO-046", "image/gif", 1024, false],
   ["PRO-047", "image/svg+xml", 1024, false],
   ["PRO-048", "", 1024, false],
@@ -33,6 +36,7 @@ it.each([
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   } else {
     expect(screen.getByRole("alert")).toBeInTheDocument();
+    if (size > 10 * 1024 * 1024) expect(screen.getByRole("alert")).toHaveTextContent("10MB");
     expect(save).toBeDisabled();
     expect(update).not.toHaveBeenCalled();
   }

@@ -28,50 +28,45 @@ export function SignupPasswordForm({ form, completeMutation, onSubmit, errorMess
         <h2 className="text-[32px] font-semibold leading-[43px] text-[var(--auth-ink)]">{t("setPassword")}</h2>
         <p className="mt-2 text-base leading-6 text-[#868da5]">{t("securePasswordDescription")}</p>
       </div>
-      {completeMutation.isSuccess ? (
-        <div role="status" className="mt-6 rounded-xl border border-[#c8d0d9] bg-[#f5f7f8] p-5 text-sm text-[#164990]">
-          {t("accountReady", { email: completeMutation.data.email })}
-        </div>
-      ) : (
-        <Form {...form}>
-          <form className="space-y-4 pt-6" noValidate onSubmit={form.handleSubmit(onSubmit)}>
-            {errorMessage(completeMutation.error) ? <Alert>{errorMessage(completeMutation.error)}</Alert> : null}
-            {(["password", "confirmPassword"] as const).map((name) => (
-              <FormField
-                key={name}
-                control={form.control}
-                name={name}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {name === "password" ? t("password") : t("confirmPassword")}{" "}
-                      <span className="text-destructive">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        type="password"
-                        autoComplete="new-password"
-                        placeholder="••••••••"
-                        className={inputClassName}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            ))}
-            <Button variant="brand" size="auth" type="submit" disabled={completeMutation.isPending}>
-              {completeMutation.isPending ? (
-                <Refresh className="size-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <ArrowRight className="order-2 size-3.5" aria-hidden="true" />
+      <Form {...form}>
+        <form className="space-y-4 pt-6" noValidate onSubmit={form.handleSubmit(onSubmit)}>
+          {errorMessage(completeMutation.error) ? <Alert>{errorMessage(completeMutation.error)}</Alert> : null}
+          {(["password", "confirmPassword"] as const).map((name) => (
+            <FormField
+              key={name}
+              control={form.control}
+              name={name}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>
+                    {name === "password" ? t("password") : t("confirmPassword")}{" "}
+                    <span className="text-destructive">*</span>
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      type="password"
+                      autoComplete="new-password"
+                      placeholder="••••••••"
+                      className={inputClassName}
+                      disabled={completeMutation.isPending}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
               )}
-              {completeMutation.isPending ? t("saving") : t("createAccount")}
-            </Button>
-          </form>
-        </Form>
-      )}
+            />
+          ))}
+          <Button variant="brand" size="auth" type="submit" disabled={completeMutation.isPending}>
+            {completeMutation.isPending ? (
+              <Refresh className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="order-2 size-3.5" aria-hidden="true" />
+            )}
+            {completeMutation.isPending ? t("saving") : t("createAccount")}
+          </Button>
+        </form>
+      </Form>
       <Link
         href="/login"
         className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[#164990] hover:underline"

@@ -21,7 +21,7 @@ import { getApiErrorMessage } from "@/lib/api-error";
 
 import { useUpdateAvatarMutation } from "../api/use-update-avatar-mutation";
 
-const MAX_FILE_SIZE = 1024 * 1024;
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const acceptedTypes = new Set(["image/jpeg", "image/png"]);
 
 export function ProfileAvatarDialog({ children }: { children: ReactNode }) {

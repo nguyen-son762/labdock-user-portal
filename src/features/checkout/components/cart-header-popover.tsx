@@ -129,10 +129,11 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold">{item.productName}</p>
                 <strong className="mt-1 block text-sm text-[#e57a00]">
-                  {formatCurrency(item.unitPrice, item.currency)}
+                  {formatCurrency(item.lineTotal ?? item.unitPrice * item.quantity, item.currency)}
                 </strong>
-                <p className="mt-1 text-[11px] text-[#868da5]">
-                  SKU: {item.sku} · x{item.quantity}
+                <p className="mt-1 truncate text-[11px] text-[#868da5]">SKU: {item.sku}</p>
+                <p className="text-[11px] text-[#868da5]">
+                  {checkoutT("unitPrice")}: {formatCurrency(item.unitPrice, item.currency)} × {item.quantity}
                 </p>
               </div>
               <Button

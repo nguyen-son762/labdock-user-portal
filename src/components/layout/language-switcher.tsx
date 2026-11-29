@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown2, TickCircle } from "iconsax-reactjs";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 
-const localeFlags: Record<AppLocale, string> = { en: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", vi: "🇻🇳" };
+const localeFlags: Record<AppLocale, string> = { en: "/flags/en.svg", vi: "/flags/vi.svg" };
 
 export function LanguageSwitcher() {
   const locale = useLocale();
@@ -48,7 +49,14 @@ export function LanguageSwitcher() {
             onClick={() => changeLocale(option)}
             className="h-10 w-full justify-start rounded-lg px-3 font-medium hover:bg-[#f5f7f8]"
           >
-            <span aria-hidden="true">{localeFlags[option]}</span>
+            <Image
+              src={localeFlags[option]}
+              alt=""
+              aria-hidden="true"
+              width={24}
+              height={18}
+              className="h-[18px] w-6 shrink-0 object-contain"
+            />
             <span className="flex-1 text-left">{option === "vi" ? t("vietnamese") : t("english")}</span>
             {option === locale ? (
               <TickCircle className="size-4 text-[#2f7ac6]" variant="Bold" aria-hidden="true" />

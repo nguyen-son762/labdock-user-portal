@@ -145,6 +145,8 @@ Response trả `challengeId` và `expiresAt`. Đồng hồ OTP dùng chính `exp
 
 Response trả `userId` và `email`. Các mutation signup không tự retry để tránh gửi lặp OTP hoặc hoàn tất tài khoản nhiều lần.
 
+Sau khi hoàn tất đặt mật khẩu, form tự gọi `POST /auth/login` bằng email gốc đã đăng ký và mật khẩu vừa tạo. Chỉ khi đăng nhập thành công mới hiển thị màn Welcome; token/cookie và cache phiên dùng chung với luồng login, hồ sơ được tải trước và password trong form được xóa. Cache dữ liệu cũ được loại bỏ, riêng query phiên giữ subscription để header đang mở cập nhật trạng thái đăng nhập ngay tại màn Welcome. Nếu login lỗi, người dùng có thể thử đăng nhập lại hoặc mở `/login`; thao tác thử lại không gửi lại `/auth/signup/complete`.
+
 ### Forgot password
 
 Khôi phục mật khẩu dùng luồng public ba bước tại route `/forgot-password`. `challengeId` chỉ nằm trong state của form; OTP và password mới không được ghi vào URL, persistent storage hoặc log. Các endpoint này không gửi Bearer token và không kích hoạt refresh token khi backend trả `401`.
