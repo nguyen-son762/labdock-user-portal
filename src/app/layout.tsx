@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+
 import { Geist } from "next/font/google";
 import { getLocale } from "next-intl/server";
+
+import { NavigationProgress } from "@/components/shared/navigation-progress";
 
 import "./globals.css";
 
@@ -28,7 +31,12 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const locale = await getLocale();
   return (
     <html lang={locale} data-scroll-behavior="smooth">
-      <body className={`${geist.className} min-h-dvh`}>{children}</body>
+      <body className={`${geist.className} min-h-dvh`}>
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
+        {children}
+      </body>
     </html>
   );
 }

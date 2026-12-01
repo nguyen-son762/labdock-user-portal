@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { startNavigationProgress } from "@/lib/navigation-progress";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Alert } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,7 +53,9 @@ export function RfqsScreen() {
       value === null || value === "" ? params.delete(key) : params.set(key, String(value)),
     );
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    const href = query ? `${pathname}?${query}` : pathname;
+    startNavigationProgress(href);
+    router.replace(href, { scroll: false });
   }
 
   function handleStatusChange(status: RfqFilterStatus | undefined) {
