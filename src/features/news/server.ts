@@ -4,7 +4,12 @@ import { z } from "zod";
 import { clientEnv } from "@/config/client-env";
 import { createServerApiRequestInit } from "@/lib/server-api-request";
 
-import { articleCategoriesSchema, articleDetailSchema, articlesPageSchema } from "./schemas/news.schema";
+import {
+  articleCategoriesSchema,
+  articleDetailSchema,
+  articleHighlightsSchema,
+  articlesPageSchema,
+} from "./schemas/news.schema";
 import { getArticlePath } from "./utils/news-paths";
 
 export class ArticleNotFoundError extends Error {
@@ -27,6 +32,16 @@ async function fetchArticlesApi(path: string, tags: string[]): Promise<unknown> 
 export const getArticleCategories = cache(async () =>
   articleCategoriesSchema.parse(await fetchArticlesApi("/article-categories", ["article-categories"])),
 );
+
+export const getArticleHighlights = cache(async () => {
+  const highlights = articleHighlightsSchema.parse(
+    await fetchArticlesApi("/articles/highlights", ["article-highlights"]),
+  );
+  return {
+    news: highlights.news.filter((article) => article.isHighlighted),
+    events: highlights.events.filter((article) => article.isHighlighted),
+  };
+});
 
 export const getArticlesByCategory = cache(async (categorySlug: string, page = 1, pageSize = 4) => {
   z.number().int().positive().parse(page);

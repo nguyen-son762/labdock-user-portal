@@ -21,7 +21,7 @@ export function NewsArticleRow({ article, category }: { article: ArticleListItem
         </div>
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-3">
-            <NewsCategoryBadge category={category.name} />
+            <NewsCategoryBadge category={category.name} categorySlug={category.slug} />
             <time dateTime={article.startDate} className="text-sm font-medium text-[#73798f]">
               {formatNewsDate(article.startDate, locale)}
             </time>

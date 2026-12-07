@@ -891,6 +891,8 @@
     "imageAlt": "Thiết bị và cơ sở nghiên cứu phòng thí nghiệm có trên Labdock"
   },
   "News": {
+    "goToHighlight": "Xem tin nổi bật {number}",
+    "highlightsLoadError": "Không thể tải tin và sự kiện nổi bật. Bạn vẫn có thể xem các bài viết mới nhất.",
     "loadError": "Không thể tải bài viết. Vui lòng thử lại.",
     "retry": "Thử lại",
     "copyLink": "Sao chép liên kết",

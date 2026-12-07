@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { NewsListScreen } from "@/features/news";
-import { ArticleNotFoundError, getArticleCategories, getArticlesByCategory } from "@/features/news/server";
+import {
+  ArticleNotFoundError,
+  getArticleCategories,
+  getArticleHighlights,
+  getArticlesByCategory,
+} from "@/features/news/server";
 import { getNewsListPath, parseNewsPage } from "@/features/news/utils/news-paths";
 import { getLocalizedAlternates, getLocalizedPath, isAppLocale } from "@/i18n/locale";
 
@@ -47,11 +52,17 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
   if (categorySlug && !category) notFound();
   const page = parseNewsPage(query.page);
   try {
-    const articles = category
-      ? await getArticlesByCategory(category.slug, page, 4)
-      : { items: [], page: 1, pageSize: 4, total: 0 };
+    const [articlesResult, highlightsResult] = await Promise.allSettled([
+      category
+        ? getArticlesByCategory(category.slug, page, 4)
+        : Promise.resolve({ items: [], page: 1, pageSize: 4, total: 0 }),
+      getArticleHighlights(),
+    ]);
+    if (articlesResult.status === "rejected") throw articlesResult.reason;
+    const articles = articlesResult.value;
+    const highlights = highlightsResult.status === "fulfilled" ? highlightsResult.value : null;
     if (page > Math.max(1, Math.ceil(articles.total / articles.pageSize))) notFound();
-    return <NewsListScreen categories={categories} category={category} articles={articles} />;
+    return <NewsListScreen categories={categories} category={category} articles={articles} highlights={highlights} />;
   } catch (error) {
     if (error instanceof ArticleNotFoundError) notFound();
     throw error;

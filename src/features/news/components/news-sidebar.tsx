@@ -5,10 +5,14 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
-export function NewsSidebar() {
+import type { HighlightedArticle } from "../schemas/news.schema";
+import { UpcomingEvents } from "./upcoming-events";
+
+export function NewsSidebar({ events = [] }: { events?: HighlightedArticle[] }) {
   const t = useTranslations("News");
   return (
-    <aside className="space-y-4">
+    <aside className="min-w-0 space-y-4">
+      {events.length > 0 ? <UpcomingEvents events={events} /> : null}
       <section className="relative isolate overflow-hidden rounded-xl px-3 py-6 text-center text-white">
         <Image src="/news/research-cta.png" alt="" fill sizes="404px" className="-z-10 object-cover" />
         <h2 className="mx-auto max-w-[340px] text-2xl font-semibold leading-8">{t("researchInstitutions")}</h2>

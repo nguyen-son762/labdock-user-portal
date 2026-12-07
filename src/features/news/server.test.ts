@@ -8,10 +8,17 @@ import {
   findArticleCategory,
   getArticleCategories,
   getArticleDetail,
+  getArticleHighlights,
   getArticlesByCategory,
   getArticleSitemapEntries,
 } from "./server";
-import { articleCategory, articleDetail, articlesPage } from "./test/article-fixtures";
+import {
+  articleCategory,
+  articleDetail,
+  articleHighlights,
+  articlesPage,
+  highlightedNews,
+} from "./test/article-fixtures";
 
 const base = "https://uat-api-labdock.365studio.vn/api/public/v1";
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
@@ -26,6 +33,43 @@ describe("article API", () => {
     expect(fetchMock).toHaveBeenCalledWith(`${base}/article-categories`, {
       next: { revalidate: 300, tags: ["articles", "article-categories"] },
     });
+  });
+
+  it("loads highlights and retains only flagged news and events in backend order", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      json({
+        news: [
+          highlightedNews,
+          { ...highlightedNews, id: "hidden-news", isHighlighted: false },
+          { ...highlightedNews, id: "second-news" },
+        ],
+        events: [...articleHighlights.events, { ...highlightedNews, id: "hidden-event", isHighlighted: false }],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(getArticleHighlights()).resolves.toEqual({
+      news: [highlightedNews, { ...highlightedNews, id: "second-news" }],
+      events: articleHighlights.events,
+    });
+    expect(fetchMock).toHaveBeenCalledWith(`${base}/articles/highlights`, {
+      next: { revalidate: 300, tags: ["articles", "article-highlights"] },
+    });
+  });
+
+  it("accepts empty highlights and rejects malformed highlights and upstream failures", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(json({ news: [], events: [] }))
+        .mockResolvedValueOnce(json({ news: [highlightedNews], events: null }))
+        .mockResolvedValueOnce(json({ news: [{ ...highlightedNews, isHighlighted: "true" }], events: [] }))
+        .mockResolvedValueOnce(json({}, 503)),
+    );
+    await expect(getArticleHighlights()).resolves.toEqual({ news: [], events: [] });
+    await expect(getArticleHighlights()).rejects.toThrow();
+    await expect(getArticleHighlights()).rejects.toThrow();
+    await expect(getArticleHighlights()).rejects.toThrow("503");
   });
 
   it("encodes category paths and sends the requested API pagination", async () => {

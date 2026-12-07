@@ -6,6 +6,7 @@ vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) 
 vi.mock("@/features/news/server", () => ({
   getArticleCategories: vi.fn(),
   getArticlesByCategory: vi.fn(),
+  getArticleHighlights: vi.fn(),
   ArticleNotFoundError: class extends Error {},
 }));
 vi.mock("next/navigation", () => ({
@@ -14,13 +15,14 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-import { getArticleCategories, getArticlesByCategory } from "@/features/news/server";
-import { articleCategory, articlesPage } from "@/features/news/test/article-fixtures";
+import { getArticleCategories, getArticleHighlights, getArticlesByCategory } from "@/features/news/server";
+import { articleCategory, articleHighlights, articlesPage } from "@/features/news/test/article-fixtures";
 
 import NewsPage, { generateMetadata } from "./page";
 
 beforeEach(() => {
   vi.mocked(getArticleCategories).mockResolvedValue([articleCategory]);
+  vi.mocked(getArticleHighlights).mockResolvedValue(articleHighlights);
   vi.mocked(getArticlesByCategory).mockResolvedValue(articlesPage);
 });
 
@@ -39,8 +41,11 @@ describe("news listing route", () => {
   it("loads the default category and renders API pagination without dropping items", async () => {
     const screen = await NewsPage({ params: Promise.resolve({ locale: "en" }), searchParams: Promise.resolve({}) });
     expect(getArticlesByCategory).toHaveBeenCalledWith(articleCategory.slug, 1, 4);
-    if (!isValidElement<{ articles: typeof articlesPage }>(screen)) throw new Error("Missing screen");
+    if (!isValidElement<{ articles: typeof articlesPage; highlights: typeof articleHighlights }>(screen))
+      throw new Error("Missing screen");
     expect(screen.props.articles).toEqual(articlesPage);
+    expect(screen.props.highlights).toEqual(articleHighlights);
+    expect(getArticleHighlights).toHaveBeenCalledOnce();
   });
 
   it("loads the requested category page", async () => {
@@ -64,6 +69,14 @@ describe("news listing route", () => {
     await expect(
       NewsPage({ params: Promise.resolve({ locale: "en" }), searchParams: Promise.resolve({ page: "4" }) }),
     ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+
+  it("keeps the article feed available when the highlights API fails", async () => {
+    vi.mocked(getArticleHighlights).mockRejectedValue(new Error("Highlights unavailable"));
+    const screen = await NewsPage({ params: Promise.resolve({ locale: "en" }), searchParams: Promise.resolve({}) });
+    if (!isValidElement<{ articles: typeof articlesPage; highlights: null }>(screen)) throw new Error("Missing screen");
+    expect(screen.props.articles).toEqual(articlesPage);
+    expect(screen.props.highlights).toBeNull();
   });
 
   it("propagates API failures to the route error boundary", async () => {

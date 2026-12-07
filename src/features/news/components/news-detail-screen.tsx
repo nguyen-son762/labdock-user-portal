@@ -15,7 +15,7 @@ export function NewsDetailScreen({ article }: { article: ArticleDetail }) {
   const t = useTranslations("News");
   const locale = useLocale();
   return (
-    <article className="bg-[#f5f8fb] pb-16">
+    <article className="bg-[#f7fbff] pb-16">
       <header className="mx-auto max-w-[1240px] px-5 pb-[50px] pt-8 sm:px-10 xl:px-0">
         <Link
           href={getNewsListPath(article.categorySlug)}
@@ -25,7 +25,7 @@ export function NewsDetailScreen({ article }: { article: ArticleDetail }) {
         </Link>
         <div className="mt-6 space-y-3">
           <div className="flex flex-wrap items-center gap-3">
-            <NewsCategoryBadge category={article.categoryName} compact />
+            <NewsCategoryBadge category={article.categoryName} categorySlug={article.categorySlug} compact />
             <time dateTime={article.startDate} className="text-sm font-semibold text-[#73798f]">
               {formatNewsDate(article.startDate, locale)}
             </time>
@@ -43,7 +43,7 @@ export function NewsDetailScreen({ article }: { article: ArticleDetail }) {
       </header>
       <div className="mx-auto max-w-[824px] space-y-8 px-5 sm:px-10 lg:px-0">
         <div
-          className="break-words whitespace-pre-line text-base leading-7 text-[#5e6375] [&_a]:text-[#1f5fa8] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_h2]:my-5 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-4 [&_h3]:text-xl [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_li]:ml-6 [&_ol]:list-decimal [&_p]:my-3 [&_pre]:overflow-x-auto [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2 [&_ul]:list-disc"
+          className="break-words whitespace-pre-line text-base leading-7 text-[#8c96b0] [&_a]:text-[#1f5fa8] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_h2]:my-5 [&_h2]:text-lg [&_h2]:text-[#1f5fa8] [&_h2]:font-semibold [&_h3]:my-4 [&_h3]:text-xl [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_li]:ml-6 [&_ol]:list-decimal [&_p]:my-3 [&_pre]:overflow-x-auto [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2 [&_ul]:list-disc"
           dangerouslySetInnerHTML={{ __html: sanitizeArticleContent(article.content) }}
         />
         <div className="flex items-center justify-between border-t border-[#dde2e8] pt-5">

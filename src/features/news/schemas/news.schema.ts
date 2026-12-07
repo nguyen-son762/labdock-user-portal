@@ -38,3 +38,18 @@ export type ArticleCategory = z.infer<typeof articleCategorySchema>;
 export type ArticleListItem = z.infer<typeof articleListItemSchema>;
 export type ArticlesPage = z.infer<typeof articlesPageSchema>;
 export type ArticleDetail = z.infer<typeof articleDetailSchema>;
+
+export const highlightedArticleSchema = articleListItemSchema.extend({
+  categoryId: identifierSchema,
+  categorySlug: z.string().min(1),
+  categoryName: z.string().min(1),
+  isHighlighted: z.boolean(),
+});
+
+export const articleHighlightsSchema = z.object({
+  news: z.array(highlightedArticleSchema),
+  events: z.array(highlightedArticleSchema),
+});
+
+export type HighlightedArticle = z.infer<typeof highlightedArticleSchema>;
+export type ArticleHighlights = z.infer<typeof articleHighlightsSchema>;

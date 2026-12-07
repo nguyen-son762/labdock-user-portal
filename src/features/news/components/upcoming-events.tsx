@@ -1,0 +1,93 @@
+import { CalendarTick, Calendar2, Clock } from "iconsax-reactjs";
+import { useLocale, useTranslations } from "next-intl";
+
+import { Link } from "@/i18n/navigation";
+
+import type { HighlightedArticle } from "../schemas/news.schema";
+import { formatNewsDate } from "../utils/news-formatters";
+import { getArticlePath } from "../utils/news-paths";
+
+export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
+  const t = useTranslations("News");
+  const locale = useLocale();
+  const [featured, ...otherEvents] = events;
+  if (!featured) return null;
+  const dateLocale = locale === "vi" ? "vi-VN" : "en-GB";
+  return (
+    <div className="space-y-4">
+      <section
+        aria-labelledby="upcoming-events-heading"
+        className="min-h-[292px] rounded-[24px] bg-gradient-to-b from-[#75b5e2] to-[#f7fbff] p-4 text-[#051a50]"
+      >
+        <div className="flex items-center gap-2">
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/90">
+            <CalendarTick className="size-8 text-[#1f5fa8]" variant="Bulk" aria-hidden="true" />
+          </span>
+          <h2 id="upcoming-events-heading" className="text-2xl font-semibold leading-8">
+            {t("upcoming")}
+          </h2>
+        </div>
+        <Link
+          href={getArticlePath(featured.categorySlug, featured.slug)}
+          className="mt-5 block rounded text-base font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990]"
+        >
+          {featured.title}
+        </Link>
+        <div className="mt-5 flex flex-col items-start gap-1 text-sm text-[#73798f]">
+          <time
+            dateTime={featured.startDate}
+            className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5"
+          >
+            <Calendar2 className="size-3 text-[#1f5fa8]" aria-hidden="true" />
+            {formatNewsDate(featured.startDate, locale)}
+          </time>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5">
+            <Clock className="size-3 text-[#1f5fa8]" aria-hidden="true" />
+            {new Intl.DateTimeFormat(dateLocale, {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+              timeZone: "UTC",
+            }).format(new Date(featured.startDate))}{" "}
+            UTC
+          </span>
+        </div>
+      </section>
+      {otherEvents.length > 0 ? (
+        <section aria-labelledby="other-events-heading" className="rounded-[24px] border border-[#ecf0f3] bg-white p-4">
+          <h2 id="other-events-heading" className="text-2xl font-semibold text-[#051a50]">
+            {t("otherEvents")}
+          </h2>
+          <div className="mt-4 space-y-2">
+            {otherEvents.map((event) => (
+              <Link
+                key={event.id}
+                href={getArticlePath(event.categorySlug, event.slug)}
+                className="group flex gap-3 rounded-lg bg-[#f4f6f8] p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990]"
+              >
+                <time
+                  dateTime={event.startDate}
+                  className="flex w-20 shrink-0 flex-col overflow-hidden rounded-lg bg-[#ecf0f3] text-center"
+                >
+                  <span className="bg-[#d1ecfa] py-1 text-xs uppercase text-[#051a50]">
+                    {new Intl.DateTimeFormat(dateLocale, { month: "short", timeZone: "UTC" }).format(
+                      new Date(event.startDate),
+                    )}
+                  </span>
+                  <span className="py-1 text-[32px] font-semibold leading-10 text-black">
+                    {new Intl.DateTimeFormat(dateLocale, { day: "2-digit", timeZone: "UTC" }).format(
+                      new Date(event.startDate),
+                    )}
+                  </span>
+                </time>
+                <h3 className="min-w-0 py-1 text-sm font-semibold leading-5 text-[#051a50] group-hover:text-[#1f5fa8]">
+                  {event.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
