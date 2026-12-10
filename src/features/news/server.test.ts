@@ -35,7 +35,7 @@ describe("article API", () => {
     });
   });
 
-  it("loads highlights and retains only flagged news and events in backend order", async () => {
+  it("loads highlighted news and all events from the highlights endpoint in backend order", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       json({
         news: [
@@ -43,13 +43,13 @@ describe("article API", () => {
           { ...highlightedNews, id: "hidden-news", isHighlighted: false },
           { ...highlightedNews, id: "second-news" },
         ],
-        events: [...articleHighlights.events, { ...highlightedNews, id: "hidden-event", isHighlighted: false }],
+        events: [...articleHighlights.events, { ...highlightedNews, id: "unflagged-event", isHighlighted: false }],
       }),
     );
     vi.stubGlobal("fetch", fetchMock);
     await expect(getArticleHighlights()).resolves.toEqual({
       news: [highlightedNews, { ...highlightedNews, id: "second-news" }],
-      events: articleHighlights.events,
+      events: [...articleHighlights.events, { ...highlightedNews, id: "unflagged-event", isHighlighted: false }],
     });
     expect(fetchMock).toHaveBeenCalledWith(`${base}/articles/highlights`, {
       next: { revalidate: 300, tags: ["articles", "article-highlights"] },

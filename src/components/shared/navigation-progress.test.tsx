@@ -96,3 +96,26 @@ it("shows progress for browser history navigation and cleans up timers on unmoun
   view.unmount();
   expect(vi.getTimerCount()).toBe(0);
 });
+
+it.each([80, -80])("does not start navigation progress after dragging a link by %s pixels", (distance) => {
+  renderNavigation();
+  const link = screen.getByRole("link", { name: "Products" });
+  fireEvent(link, new MouseEvent("pointerdown", { bubbles: true, clientX: 100, clientY: 30 }));
+  fireEvent(link, new MouseEvent("pointermove", { bubbles: true, clientX: 100 + distance, clientY: 30 }));
+  fireEvent(link, new MouseEvent("pointerup", { bubbles: true, clientX: 100 + distance, clientY: 30 }));
+  fireEvent.click(link, { detail: 1 });
+  expect(screen.queryByRole("progressbar", { hidden: true })).not.toBeInTheDocument();
+
+  fireEvent(link, new MouseEvent("pointerdown", { bubbles: true, clientX: 100, clientY: 30 }));
+  fireEvent.click(link, { detail: 1 });
+  expect(screen.getByRole("progressbar", { hidden: true })).toBeInTheDocument();
+});
+
+it("keeps keyboard navigation working after a drag", () => {
+  renderNavigation();
+  const link = screen.getByRole("link", { name: "Products" });
+  fireEvent(link, new MouseEvent("pointerdown", { bubbles: true, clientX: 100, clientY: 30 }));
+  fireEvent(link, new MouseEvent("pointermove", { bubbles: true, clientX: 20, clientY: 30 }));
+  fireEvent.click(link, { detail: 0 });
+  expect(screen.getByRole("progressbar", { hidden: true })).toBeInTheDocument();
+});

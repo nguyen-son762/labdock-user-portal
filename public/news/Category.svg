@@ -1,0 +1,41 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="0.5" y="0.5" width="55" height="55" rx="15.5" fill="url(#paint0_linear_574_26398)"/>
+<rect x="0.5" y="0.5" width="55" height="55" rx="15.5" stroke="url(#paint1_linear_574_26398)"/>
+<g clip-path="url(#clip0_574_26398)">
+<foreignObject x="8" y="8" width="39.0625" height="39.0625"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_1_574_26398_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="4">
+<use xlink:href="#stroke0_574_26398" fill="url(#paint2_linear_574_26398)"/>
+<mask id="stroke1_574_26398" fill="white">
+<use xlink:href="#stroke0_574_26398"/>
+</mask>
+<path d="M35.5 22.375L32.6875 23.0781V12.9375C32.6875 12.4193 32.2682 12 31.75 12H25.1875L23.3125 13.875H21.4375L19.5625 12H12.9375C12.4193 12 12 12.4193 12 12.9375V31.75C12 32.2682 12.4193 32.6875 12.9375 32.6875H28.011C28.1306 40.9018 35.0925 42.9536 35.5 43.0616C35.8689 42.9645 43.0625 40.9007 43.0625 32.4815V24.25L35.5 22.375Z" stroke-width="2" stroke="url(#paint3_linear_574_26398)" mask="url(#stroke1_574_26398)"/>
+</g>
+<path d="M43.2896 23.3409L35.7271 21.4659C35.5788 21.4274 35.4212 21.4274 35.2729 21.4659L27.7729 23.3409C27.3555 23.4452 27.0625 23.8197 27.0625 24.25V32.4815C27.0625 41.7494 35.1906 43.9515 35.2729 43.9716C35.3471 43.9909 35.424 44 35.5 44C35.576 44 35.6529 43.9909 35.7271 43.9716C35.8094 43.9515 44 41.7494 44 32.4815V24.25C44 23.8197 43.7071 23.4452 43.2896 23.3409ZM38.9753 31.4753L35.2253 35.2253C35.0422 35.4084 34.8023 35.5 34.5625 35.5C34.3227 35.5 34.0827 35.4084 33.8997 35.2253L32.0247 33.3503C31.6585 32.9841 31.6585 32.3908 32.0247 32.0246C32.3909 31.6584 32.9842 31.6584 33.3504 32.0246L34.5625 33.2368L37.6497 30.1496C38.0159 29.7834 38.6092 29.7834 38.9754 30.1496C39.3416 30.5158 39.3416 31.1091 38.9753 31.4753ZM18.625 27.0625H16.75C16.2318 27.0625 15.8125 27.4818 15.8125 28C15.8125 28.5182 16.2318 28.9375 16.75 28.9375H18.625C19.1432 28.9375 19.5625 28.5182 19.5625 28C19.5625 27.4818 19.1432 27.0625 18.625 27.0625ZM19.5625 16.6875C19.5625 17.2057 19.9818 17.625 20.5 17.625H24.25C24.7682 17.625 25.1875 17.2057 25.1875 16.6875V12H19.5625V16.6875Z" fill="url(#paint4_linear_574_26398)"/>
+</g>
+<defs>
+<clipPath id="bgblur_1_574_26398_clip_path" transform="translate(-8 -8)"><path d="M12.9375 12.5H19.3555L21.2305 14.375H23.5195L25.3945 12.5H31.75C31.992 12.5 32.1875 12.6955 32.1875 12.9375V23.7188L32.8086 23.5635L35.501 22.8896L42.5625 24.6406V32.4814C42.5625 36.5256 40.8438 39.0139 39.0947 40.5127C37.5499 41.8364 35.969 42.3924 35.501 42.5371C35.0365 42.3918 33.4911 41.84 31.9736 40.5352C30.2606 39.0622 28.5683 36.6254 28.5107 32.6807L28.5039 32.1875H12.9375C12.6955 32.1875 12.5 31.992 12.5 31.75V12.9375C12.5 12.6955 12.6955 12.5 12.9375 12.5Z"/>
+</clipPath><linearGradient id="paint0_linear_574_26398" x1="28" y1="0" x2="28" y2="56" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_574_26398" x1="0" y1="28" x2="56" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint2_linear_574_26398" x1="27.5312" y1="43.0616" x2="27.5312" y2="12" gradientUnits="userSpaceOnUse">
+<stop stop-color="#85D0A5" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#4CAF7A"/>
+</linearGradient>
+<linearGradient id="paint3_linear_574_26398" x1="27.5312" y1="12" x2="27.5312" y2="43.0616" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.2"/>
+<stop offset="1" stop-color="white" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paint4_linear_574_26398" x1="29.9062" y1="12" x2="29.9062" y2="44" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B3C5D"/>
+<stop offset="1" stop-color="#2F7BC4"/>
+</linearGradient>
+<clipPath id="clip0_574_26398">
+<rect width="32" height="32" fill="white" transform="translate(12 12)"/>
+</clipPath>
+<path id="stroke0_574_26398" d="M35.5 22.375L32.6875 23.0781V12.9375C32.6875 12.4193 32.2682 12 31.75 12H25.1875L23.3125 13.875H21.4375L19.5625 12H12.9375C12.4193 12 12 12.4193 12 12.9375V31.75C12 32.2682 12.4193 32.6875 12.9375 32.6875H28.011C28.1306 40.9018 35.0925 42.9536 35.5 43.0616C35.8689 42.9645 43.0625 40.9007 43.0625 32.4815V24.25L35.5 22.375Z"/>
+</defs>
+</svg>

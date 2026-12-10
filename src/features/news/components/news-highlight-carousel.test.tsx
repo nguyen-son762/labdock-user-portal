@@ -34,7 +34,7 @@ import { NewsHighlightCarousel } from "./news-highlight-carousel";
 
 beforeEach(() => vi.clearAllMocks());
 
-it("keeps autoplay after interaction and supports previous, next and dot navigation", () => {
+it("keeps autoplay after interaction and supports dot navigation without next/back buttons", () => {
   renderWithProviders(
     <NewsHighlightCarousel>
       <p key="one">First</p>
@@ -42,11 +42,9 @@ it("keeps autoplay after interaction and supports previous, next and dot navigat
     </NewsHighlightCarousel>,
   );
   expect(control.autoplay).toEqual({ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: false });
-  fireEvent.click(screen.getByRole("button", { name: "Previous Top highlight" }));
-  fireEvent.click(screen.getByRole("button", { name: "Next Top highlight" }));
+  expect(screen.queryByRole("button", { name: "Previous Top highlight" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Next Top highlight" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Go to highlight 2" }));
-  expect(control.swiper.slidePrev).toHaveBeenCalledOnce();
-  expect(control.swiper.slideNext).toHaveBeenCalledOnce();
   expect(control.swiper.slideTo).toHaveBeenCalledWith(1);
   act(() => control.onSlideChange?.({ realIndex: 1 }));
   expect(screen.getByRole("button", { name: "Go to highlight 2" })).toHaveAttribute("aria-current", "true");

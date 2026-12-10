@@ -51,16 +51,17 @@ describe("news highlights", () => {
     expect(screen.getByRole("heading", { name: "Latest updates" })).toBeInTheDocument();
   });
 
-  it("uses remaining highlighted events for the calendar list without inventing locations", () => {
+  it("shows unflagged API events in the featured card and remaining calendar list", () => {
     renderWithProviders(
       <NewsListScreen
         {...props}
         highlights={{
           news: [],
           events: [
-            highlightedEvent,
+            { ...highlightedEvent, isHighlighted: false },
             {
               ...highlightedEvent,
+              isHighlighted: false,
               id: "other-event",
               slug: "other-event",
               title: "Another event",
@@ -69,6 +70,11 @@ describe("news highlights", () => {
           ],
         }}
       />,
+    );
+    const upcoming = screen.getByRole("region", { name: "Upcoming events" });
+    expect(within(upcoming).getByRole("link", { name: "Scientific conference" })).toHaveAttribute(
+      "href",
+      "/news/events/scientific-conference",
     );
     const others = screen.getByRole("region", { name: "Other events" });
     expect(within(others).getByRole("link", { name: /Another event/ })).toHaveAttribute(

@@ -106,8 +106,8 @@ function HomepageBannerCard({ banner }: { banner: HomeBanner }) {
   const isLeft = banner.type === "Left";
   const formattedDate = banner.dateTime
     ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(
-        new Date(banner.dateTime),
-      )
+      new Date(banner.dateTime),
+    )
     : null;
   const hasMetadata = Boolean(banner.location || formattedDate);
   const hasContent = Boolean(

@@ -7,7 +7,6 @@ import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { Button } from "@/components/ui/button";
-import { SwiperNavigation } from "@/components/ui/swiper-navigation";
 import { useCarouselAutoplay } from "@/components/ui/use-carousel-autoplay";
 import { cn } from "@/lib/class-names";
 
@@ -60,11 +59,6 @@ export function NewsHighlightCarousel({ children }: { children: ReactNode }) {
               </Button>
             ))}
           </div>
-          <SwiperNavigation
-            label={t("highlight")}
-            onPrevious={() => swiper?.slidePrev()}
-            onNext={() => swiper?.slideNext()}
-          />
         </div>
       ) : null}
     </div>

@@ -39,7 +39,7 @@ export const getArticleHighlights = cache(async () => {
   );
   return {
     news: highlights.news.filter((article) => article.isHighlighted),
-    events: highlights.events.filter((article) => article.isHighlighted),
+    events: highlights.events,
   };
 });
 

@@ -44,8 +44,23 @@ export function NavigationProgress() {
       // Recover if a navigation is cancelled or fails without committing a new URL.
       timeout.current = setTimeout(complete, 30_000);
     };
+    let pointerStart: { x: number; y: number } | null = null;
+    let isDragging = false;
+    const handlePointerDown = (event: PointerEvent) => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+      isDragging = false;
+    };
+    const handlePointerMove = (event: PointerEvent) => {
+      if (pointerStart && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 5) {
+        isDragging = true;
+      }
+    };
+    const handlePointerEnd = () => {
+      pointerStart = null;
+    };
     const handleClick = (event: MouseEvent) => {
       if (
+        (isDragging && event.detail !== 0) ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
@@ -64,12 +79,20 @@ export function NavigationProgress() {
       if (`${window.location.pathname}?${window.location.search.slice(1)}` !== committedRoute.current) start();
     };
 
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("pointermove", handlePointerMove, true);
+    document.addEventListener("pointerup", handlePointerEnd, true);
+    document.addEventListener("pointercancel", handlePointerEnd, true);
     document.addEventListener("click", handleClick, true);
     window.addEventListener(NAVIGATION_PROGRESS_EVENT, start);
     window.addEventListener("popstate", handlePopState);
     window.addEventListener("pageshow", complete);
     return () => {
       clearTimers();
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("pointermove", handlePointerMove, true);
+      document.removeEventListener("pointerup", handlePointerEnd, true);
+      document.removeEventListener("pointercancel", handlePointerEnd, true);
       document.removeEventListener("click", handleClick, true);
       window.removeEventListener(NAVIGATION_PROGRESS_EVENT, start);
       window.removeEventListener("popstate", handlePopState);

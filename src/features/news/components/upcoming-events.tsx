@@ -1,4 +1,5 @@
-import { CalendarTick, Calendar2, Clock } from "iconsax-reactjs";
+import { Clock, Calendar } from "iconsax-reactjs";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -20,9 +21,13 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
         className="min-h-[292px] rounded-[24px] bg-gradient-to-b from-[#75b5e2] to-[#f7fbff] p-4 text-[#051a50]"
       >
         <div className="flex items-center gap-2">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/90">
-            <CalendarTick className="size-8 text-[#1f5fa8]" variant="Bulk" aria-hidden="true" />
-          </span>
+          <Image
+            src="/news/Category.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 shrink-0"
+          />
           <h2 id="upcoming-events-heading" className="text-2xl font-semibold leading-8">
             {t("upcoming")}
           </h2>
@@ -38,11 +43,11 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
             dateTime={featured.startDate}
             className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5"
           >
-            <Calendar2 className="size-3 text-[#1f5fa8]" aria-hidden="true" />
+            <Calendar variant='Bold' className="size-3 text-[#1f5fa8]" aria-hidden="true" />
             {formatNewsDate(featured.startDate, locale)}
           </time>
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5">
-            <Clock className="size-3 text-[#1f5fa8]" aria-hidden="true" />
+            <Clock variant="Bold" className="size-3 text-[#1f5fa8]" aria-hidden="true" />
             {new Intl.DateTimeFormat(dateLocale, {
               hour: "2-digit",
               minute: "2-digit",
