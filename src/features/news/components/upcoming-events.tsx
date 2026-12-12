@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import type { HighlightedArticle } from "../schemas/news.schema";
 import { formatNewsDate } from "../utils/news-formatters";
 import { getArticlePath } from "../utils/news-paths";
+import { ArticleLocation } from "./article-location";
 
 export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
   const t = useTranslations("News");
@@ -21,13 +22,7 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
         className="min-h-[292px] rounded-[24px] bg-gradient-to-b from-[#75b5e2] to-[#f7fbff] p-4 text-[#051a50]"
       >
         <div className="flex items-center gap-2">
-          <Image
-            src="/news/Category.svg"
-            alt=""
-            width={56}
-            height={56}
-            className="size-14 shrink-0"
-          />
+          <Image src="/news/Category.svg" alt="" width={56} height={56} className="size-14 shrink-0" />
           <h2 id="upcoming-events-heading" className="text-2xl font-semibold leading-8">
             {t("upcoming")}
           </h2>
@@ -38,12 +33,13 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
         >
           {featured.title}
         </Link>
+        {featured.description ? <p className="mt-2 text-sm leading-6">{featured.description}</p> : null}
         <div className="mt-5 flex flex-col items-start gap-1 text-sm text-[#73798f]">
           <time
             dateTime={featured.startDate}
             className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5"
           >
-            <Calendar variant='Bold' className="size-3 text-[#1f5fa8]" aria-hidden="true" />
+            <Calendar variant="Bold" className="size-3 text-[#1f5fa8]" aria-hidden="true" />
             {formatNewsDate(featured.startDate, locale)}
           </time>
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5">
@@ -56,6 +52,7 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
             }).format(new Date(featured.startDate))}{" "}
             UTC
           </span>
+          <ArticleLocation location={featured.location} />
         </div>
       </section>
       {otherEvents.length > 0 ? (
@@ -85,9 +82,12 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
                     )}
                   </span>
                 </time>
-                <h3 className="min-w-0 py-1 text-sm font-semibold leading-5 text-[#051a50] group-hover:text-[#1f5fa8]">
-                  {event.title}
-                </h3>
+                <div className="min-w-0 space-y-2 py-1">
+                  <h3 className="text-sm font-semibold leading-5 text-[#051a50] group-hover:text-[#1f5fa8]">
+                    {event.title}
+                  </h3>
+                  <ArticleLocation location={event.location} />
+                </div>
               </Link>
             ))}
           </div>

@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { RfqSummary } from "../schemas/rfq.schema";
 import { formatRfqCurrency, formatRfqDate } from "../utils/rfq-formatters";
 import { RfqStatusBadge } from "./rfq-status-badge";
+import { RfqQuoteActions } from "./rfq-quote-actions";
 
 const EMPTY_VALUE = "-";
 const paginationButtonClassName =
@@ -48,17 +49,18 @@ export function RfqsTable({
         <Table className="text-[#051a50]">
           <TableHeader className="bg-[#ecf0f3] [&_th]:h-[52px] [&_th]:border-r [&_th]:border-white [&_th]:px-6 [&_th]:text-[13px] [&_th]:font-medium [&_th]:text-[#051a50] [&_th:last-child]:border-0">
             <TableRow className="border-[#dde2e8] hover:bg-[#ecf0f3]">
-              <TableHead className="w-1/6">{t("number")}</TableHead>
-              <TableHead className="w-1/6">{t("dateSubmitted")}</TableHead>
-              <TableHead className="w-1/6">{t("totalProducts")}</TableHead>
-              <TableHead className="w-1/6">{t("totalValue")}</TableHead>
-              <TableHead className="w-1/6">
+              <TableHead className="w-[14%]">{t("number")}</TableHead>
+              <TableHead className="w-[14%]">{t("dateSubmitted")}</TableHead>
+              <TableHead className="w-[14%]">{t("totalProducts")}</TableHead>
+              <TableHead className="w-[14%]">{t("totalValue")}</TableHead>
+              <TableHead className="w-[14%]">
                 <span className="inline-flex items-center gap-1.5">
                   {t("status")}
                   <ArrowUp className="size-4" aria-hidden="true" />
                 </span>
               </TableHead>
-              <TableHead className="w-1/6">{t("validUntil")}</TableHead>
+              <TableHead className="w-[14%]">{t("validUntil")}</TableHead>
+              <TableHead>{t("action")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="[&_td]:px-6 [&_td]:py-2 [&_td]:text-base">
@@ -79,6 +81,9 @@ export function RfqsTable({
                   <RfqStatusBadge status={rfq.status} />
                 </TableCell>
                 <TableCell>{formatValidUntil(rfq)}</TableCell>
+                <TableCell>
+                  <RfqQuoteActions rfq={rfq} />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -111,6 +116,7 @@ export function RfqsTable({
                 <dd className="text-[#051a50]">{formatValidUntil(rfq)}</dd>
               </div>
             </dl>
+            <RfqQuoteActions rfq={rfq} />
             <Button asChild variant="ghost" className="h-8 w-full justify-end px-0 font-normal text-[#164990]">
               <Link href={`/rfqs/${rfq.id}`}>
                 {t("viewDetails")} <ArrowRight className="size-4" aria-hidden="true" />

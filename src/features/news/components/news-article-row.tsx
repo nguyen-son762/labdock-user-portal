@@ -6,6 +6,7 @@ import type { ArticleCategory, ArticleListItem } from "../schemas/news.schema";
 import { formatNewsDate } from "../utils/news-formatters";
 import { getArticlePath } from "../utils/news-paths";
 import { ArticleImage } from "./article-image";
+import { ArticleLocation } from "./article-location";
 import { NewsCategoryBadge } from "./news-category-badge";
 
 export function NewsArticleRow({ article, category }: { article: ArticleListItem; category: ArticleCategory }) {
@@ -29,6 +30,10 @@ export function NewsArticleRow({ article, category }: { article: ArticleListItem
           <h3 className="text-base font-bold leading-6 text-[#1f5fa8] transition-colors group-hover:text-[#0f3678]">
             {article.title}
           </h3>
+          {article.description ? (
+            <p className="line-clamp-2 text-sm leading-6 text-[#31343d]">{article.description}</p>
+          ) : null}
+          <ArticleLocation location={article.location} />
         </div>
       </Link>
     </article>

@@ -18,6 +18,8 @@ export const articleListItemSchema = z.object({
   startDate: timestampSchema,
   endDate: timestampSchema,
   thumbnailUrl: z.string(),
+  location: z.string().trim().nullish(),
+  description: z.string().trim().nullish(),
 });
 
 export const articlesPageSchema = z.object({

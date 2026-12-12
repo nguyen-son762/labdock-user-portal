@@ -6,6 +6,7 @@ import type { ArticleCategory, ArticleListItem } from "../schemas/news.schema";
 import { formatNewsDate } from "../utils/news-formatters";
 import { getArticlePath } from "../utils/news-paths";
 import { ArticleImage } from "./article-image";
+import { ArticleLocation } from "./article-location";
 import { NewsCategoryBadge } from "./news-category-badge";
 
 export function FeaturedArticle({
@@ -34,6 +35,10 @@ export function FeaturedArticle({
           <h3 className="text-[28px] font-semibold leading-[1.3] text-[#0f3678] transition-colors group-hover:text-[#1f5fa8] lg:text-[32px]">
             {article.title}
           </h3>
+          {article.description ? (
+            <p className="line-clamp-3 text-sm leading-6 text-[#31343d]">{article.description}</p>
+          ) : null}
+          <ArticleLocation location={article.location} />
         </div>
         <div className="relative min-h-[240px] overflow-hidden rounded-xl md:h-[273px]">
           <ArticleImage

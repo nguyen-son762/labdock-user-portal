@@ -29,6 +29,12 @@ export const rfqsService = {
     return rfqListResponseSchema.parse(response.data);
   },
 
+  async respond(id: string, action: "accept" | "decline"): Promise<RfqDetail> {
+    const rfqId = rfqIdSchema.parse(id);
+    const response = await httpClient.post<unknown>(`/rfqs/${encodeURIComponent(rfqId)}/${action}`);
+    return rfqDetailSchema.parse(response.data);
+  },
+
   async getById(id: string, signal?: AbortSignal): Promise<RfqDetail> {
     const rfqId = rfqIdSchema.parse(id);
     const response = await httpClient.get<unknown>(`/rfqs/${encodeURIComponent(rfqId)}`, { signal });

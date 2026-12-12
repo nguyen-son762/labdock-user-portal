@@ -419,6 +419,11 @@
     "searchPlaceholder": "Tìm kiếm"
   },
   "Rfqs": {
+    "action": "Thao tác",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "acceptSuccess": "Đã chấp nhận báo giá #{number}.",
+    "declineSuccess": "Đã từ chối báo giá #{number}.",
     "title": "Yêu cầu báo giá của tôi",
     "home": "Trang chủ",
     "loading": "Đang tải yêu cầu báo giá",

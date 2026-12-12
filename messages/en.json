@@ -419,6 +419,11 @@
     "searchPlaceholder": "Search"
   },
   "Rfqs": {
+    "action": "Action",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptSuccess": "RFQ #{number} accepted successfully.",
+    "declineSuccess": "RFQ #{number} declined successfully.",
     "title": "My RFQs",
     "home": "Home",
     "loading": "Loading RFQs",

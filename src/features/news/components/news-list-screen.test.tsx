@@ -100,3 +100,35 @@ describe("news highlights", () => {
     expect(screen.getByRole("link", { name: /Explore products/ })).toBeInTheDocument();
   });
 });
+
+it("shows API locations and descriptions across article cards and event sections", () => {
+  renderWithProviders(
+    <NewsListScreen
+      {...props}
+      articles={{
+        ...articlesPage,
+        items: articlesPage.items.map((article) => ({
+          ...article,
+          location: "Feed venue",
+          description: "Feed summary",
+        })),
+      }}
+      highlights={{
+        news: [{ ...highlightedNews, location: "Highlight venue", description: "Highlight summary" }],
+        events: [
+          { ...highlightedEvent, location: "Marina Bay Sands", description: "Discover laboratory solutions." },
+          { ...highlightedEvent, id: "other", title: "Other conference", location: "Suntec" },
+        ],
+      }}
+    />,
+  );
+  const top = within(screen.getByRole("region", { name: "Top highlight" }));
+  expect(top.getByText("Highlight venue")).toBeInTheDocument();
+  expect(top.getByText("Highlight summary")).toBeInTheDocument();
+  expect(screen.getByText("Feed summary")).toBeInTheDocument();
+  expect(screen.getByText("Feed venue")).toBeInTheDocument();
+  const upcoming = within(screen.getByRole("region", { name: "Upcoming events" }));
+  expect(upcoming.getByText("Marina Bay Sands")).toBeInTheDocument();
+  expect(upcoming.getByText("Discover laboratory solutions.")).toBeInTheDocument();
+  expect(within(screen.getByRole("region", { name: "Other events" })).getByText("Suntec")).toBeInTheDocument();
+});

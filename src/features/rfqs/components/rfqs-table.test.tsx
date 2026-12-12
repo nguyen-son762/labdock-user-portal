@@ -45,6 +45,7 @@ describe("RfqsTable", () => {
       "Total value",
       "Status",
       "Valid until",
+      "Action",
     ]);
   });
 
