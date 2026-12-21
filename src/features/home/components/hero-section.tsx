@@ -34,7 +34,7 @@ const quickActions = [
   { key: "suppliers", icon: People, href: "/suppliers", imageUrl: "/home/icon/group.svg" },
   { key: "rfq", icon: ClipboardText, href: "/rfqs", imageUrl: "/home/icon/invoice.svg" },
   { key: "orders", icon: ShoppingCart, href: "/orders", imageUrl: "/home/icon/shopping-cart.svg" },
-  { key: "chat", icon: MessageText, href: "/contact-us", imageUrl: "/home/icon/chat-box.svg" },
+  { key: "chat", icon: MessageText, href: "https://wa.me/6596221086", imageUrl: "/home/icon/chat-box.svg" },
   { key: "news", icon: ReceiptItem, href: "/news", imageUrl: "/home/icon/annotation.svg" },
 ] as const;
 
@@ -243,6 +243,8 @@ export function HeroSection({ banners }: { banners: readonly HomeBanner[] }) {
             <Link
               key={key}
               href={href}
+              target={key === "chat" ? "_blank" : undefined}
+              rel={key === "chat" ? "noopener noreferrer" : undefined}
               className="flex h-[72px] items-center justify-center gap-3 rounded-xl bg-white/90 px-4 font-semibold text-[#22293b] shadow-[0_8px_30px_rgba(5,26,80,0.05)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990]"
             >
               <Image src={imageUrl} alt="" width={40} height={40} />

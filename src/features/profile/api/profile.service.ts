@@ -50,6 +50,7 @@ function resolveProfilePictureUrl(path: string): string {
 function mapProfileResponse(input: ProfileResponse): CurrentUser {
   return currentUserSchema.parse({
     fullName: input.fullName,
+    ...(input.region !== undefined ? { region: input.region } : {}),
     email: input.email,
     phone: input.phoneNumber,
     avatarUrl: input.profilePictureUrl

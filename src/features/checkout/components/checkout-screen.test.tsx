@@ -26,6 +26,16 @@ describe("CheckoutScreen", () => {
     vi.spyOn(profileService, "getCurrent").mockRejectedValue(new Error("No profile fixture"));
   });
 
+  it("shows product thumbnails from the cart API on checkout", async () => {
+    const thumbnailUrl = "https://uat-api-labdock.365studio.vn/media/public/products/example.jpg";
+    vi.spyOn(cartService, "get").mockResolvedValue(checkoutItems.map((item) => ({ ...item, thumbnailUrl })));
+    renderWithProviders(<CheckoutScreen />);
+    const products = await screen.findByRole("region", { name: "Products in this order" });
+    const images = products.querySelectorAll("img");
+    expect(images).toHaveLength(checkoutItems.length);
+    for (const image of images) expect(image).toHaveAttribute("src", thumbnailUrl);
+  });
+
   it("prevents duplicate checkout submits while payment is being prepared", async () => {
     const user = userEvent.setup();
     let resolveCheckout: ((session: CheckoutSession) => void) | undefined;

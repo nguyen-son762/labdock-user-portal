@@ -1,16 +1,16 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import type { UseFormReturn } from "react-hook-form";
+import { useWatch, type UseFormReturn } from "react-hook-form";
 
-import { ArrowLeft, ArrowRight, Refresh } from "iconsax-reactjs";
+import { ArrowLeft, ArrowRight, Refresh, TickCircle, CloseCircle } from "iconsax-reactjs";
 
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Alert } from "@/components/ui/alert";
 
 import type { useCompleteSignupMutation } from "../api/use-signup-mutation";
-import type { PasswordValues } from "../schemas/signup.schema";
+import { SIGNUP_PASSWORD_MIN_LENGTH, type PasswordValues } from "../schemas/signup.schema";
 import { inputClassName } from "./signup-fields";
 
 type SignupPasswordFormProps = {
@@ -22,6 +22,14 @@ type SignupPasswordFormProps = {
 
 export function SignupPasswordForm({ form, completeMutation, onSubmit, errorMessage }: SignupPasswordFormProps) {
   const t = useTranslations("Auth");
+  const [password, confirmation] = useWatch({ control: form.control, name: ["password", "confirmPassword"] });
+  const requirements = [
+    {
+      label: t("passwordLengthRule", { min: SIGNUP_PASSWORD_MIN_LENGTH }),
+      met: password.length >= SIGNUP_PASSWORD_MIN_LENGTH,
+    },
+    { label: t("passwordMatchRule"), met: password.length > 0 && password === confirmation },
+  ];
   return (
     <>
       <div className="w-full pt-8 sm:pt-10">
@@ -43,15 +51,43 @@ export function SignupPasswordForm({ form, completeMutation, onSubmit, errorMess
                     <span className="text-destructive">*</span>
                   </FormLabel>
                   <FormControl>
-                    <Input
+                    <PasswordInput
                       {...field}
-                      type="password"
+                      showLabel={t("showPassword", {
+                        field: name === "password" ? t("password") : t("confirmPassword"),
+                      })}
+                      hideLabel={t("hidePassword", {
+                        field: name === "password" ? t("password") : t("confirmPassword"),
+                      })}
                       autoComplete="new-password"
                       placeholder="••••••••"
                       className={inputClassName}
                       disabled={completeMutation.isPending}
                     />
                   </FormControl>
+                  {name === "password" ? (
+                    <FormDescription className="space-y-1" aria-live="polite" aria-atomic="true">
+                      <span className="block font-medium">{t("passwordRequirements")}</span>
+                      <span role="list" className="block space-y-1">
+                        {requirements.map(({ label, met }) => {
+                          const Icon = met ? TickCircle : CloseCircle;
+                          return (
+                            <span
+                              key={label}
+                              role="listitem"
+                              className={`flex items-center gap-2 ${met ? "text-green-700" : "text-muted-foreground"}`}
+                            >
+                              <Icon className="size-4 shrink-0" aria-hidden="true" />
+                              <span>
+                                {label}
+                                <span className="sr-only">: {t(met ? "requirementMet" : "requirementUnmet")}</span>
+                              </span>
+                            </span>
+                          );
+                        })}
+                      </span>
+                    </FormDescription>
+                  ) : null}
                   <FormMessage />
                 </FormItem>
               )}

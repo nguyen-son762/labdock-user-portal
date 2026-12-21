@@ -35,3 +35,16 @@ describe("CartHeaderPopover", () => {
     await waitFor(() => expect(screen.queryByRole("link", { name: "View cart" })).not.toBeInTheDocument());
   });
 });
+
+it("uses the API thumbnail instead of the legacy placeholder image in the header cart", async () => {
+  const thumbnailUrl = "https://uat-api-labdock.365studio.vn/media/public/products/example.jpg";
+  vi.spyOn(cartService, "get").mockResolvedValue(checkoutItems.map((item) => ({ ...item, thumbnailUrl })));
+  const user = userEvent.setup();
+  renderWithProviders(<CartHeaderPopover />);
+  await user.click(await screen.findByRole("button", { name: "Cart with 2 products" }));
+  // The popover is portalled, so inspect its rendered product images in the document.
+  const images = [...document.querySelectorAll("img")].filter((image) =>
+    decodeURIComponent(image.src).includes(thumbnailUrl),
+  );
+  expect(images).toHaveLength(2);
+});

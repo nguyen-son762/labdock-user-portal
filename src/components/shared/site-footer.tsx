@@ -1,20 +1,11 @@
-import { Sms, TruckFast, Verify, Whatsapp } from "iconsax-reactjs";
+import { Call, Sms, TruckFast, Verify } from "iconsax-reactjs";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import type { PublicCategoryTreeNode } from "@/features/categories";
 import { Link } from "@/i18n/navigation";
 
 const footerColumns = [
-  {
-    titleKey: "productCategories",
-    links: [
-      { key: "chemicals", href: "/#chemicals-&-reagents" },
-      { key: "consumables", href: "/#laboratory-consumables" },
-      { key: "equipment", href: "/#laboratory-equipment" },
-      { key: "housing", href: "/#animal-research-housing-systems" },
-      { key: "biotechnology", href: "/#biotechnology-solutions" },
-    ],
-  },
   {
     titleKey: "customerSupport",
     links: [
@@ -39,7 +30,7 @@ const footerColumns = [
 
 const certifications = ["S5G Certified", "CSBE Certified", "ISO Certified"] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ categories = [] }: { categories?: readonly PublicCategoryTreeNode[] }) {
   const t = useTranslations("Footer");
   const tPayments = useTranslations("PaymentMethods");
 
@@ -86,6 +77,24 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <nav aria-label={t("productCategories")}>
+          <h2 className="text-sm font-semibold text-[#164990]">{t("productCategories")}</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {categories
+              .filter((category) => category.level === 1)
+              .map((category) => (
+                <li key={category.id}>
+                  <Link
+                    href={`/products/category/${encodeURIComponent(category.slug)}`}
+                    className="hover:text-[#164990] hover:underline"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
+
         {footerColumns.map((column) => (
           <nav key={column.titleKey} aria-label={t(column.titleKey)}>
             <h2 className="text-sm font-semibold text-[#164990]">{t(column.titleKey)}</h2>
@@ -104,11 +113,17 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-semibold text-[#164990]">{t("contact")}</h2>
           <address className="mt-4 space-y-3 text-sm not-italic">
-            <a href="mailto:info@i-dna.sg" className="flex items-center gap-2 hover:text-[#164990]">
-              <Sms className="size-4 text-[#164990]" variant="Bold" aria-hidden="true" /> info@i-dna.sg
-            </a>
+            <p className="font-medium">i-DNA Biotechnology Pte Ltd</p>
+            <p className="leading-6">
+              237 Pandan Loop, #07-08 Westech Building,
+              <br />
+              Singapore 128424
+            </p>
             <a href="tel:+6596221086" className="flex items-center gap-2 hover:text-[#164990]">
-              <Whatsapp className="size-4 text-[#2bb673]" variant="Bold" aria-hidden="true" /> (+65) 96221086
+              <Call className="size-4 shrink-0 text-[#164990]" variant="Bold" aria-hidden="true" /> +65 96221086
+            </a>
+            <a href="mailto:Sales@i-dna.sg" className="flex items-center gap-2 hover:text-[#164990]">
+              <Sms className="size-4 shrink-0 text-[#164990]" variant="Bold" aria-hidden="true" /> Sales@i-dna.sg
             </a>
           </address>
           <p className="mt-8 text-sm font-semibold text-[#164990]">{t("payment")}</p>

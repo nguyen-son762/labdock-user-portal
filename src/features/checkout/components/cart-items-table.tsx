@@ -28,8 +28,14 @@ type CartItemsTableProps = {
 function ProductImage({ item }: { item: CartItem }) {
   return (
     <div className="flex size-[60px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[#dde2e8] bg-[#f3f4f6]">
-      {item.image ? (
-        <Image src={item.image} alt="" width={60} height={60} className="size-full object-contain" />
+      {item.thumbnailUrl || item.image ? (
+        <Image
+          src={item.thumbnailUrl || item.image || ""}
+          alt=""
+          width={60}
+          height={60}
+          className="size-full object-contain"
+        />
       ) : (
         <Gallery className="size-6 text-[#a3abbd]" aria-hidden="true" />
       )}

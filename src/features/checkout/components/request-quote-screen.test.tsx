@@ -3,6 +3,10 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { profileService, type CurrentUser } from "@/features/profile";
+import { profileFixture } from "@/features/profile/test/profile-fixture";
+import { act } from "@testing-library/react";
+
 import { renderWithProviders } from "@/test/render-with-providers";
 
 import { cartService } from "../api/cart.service";
@@ -35,6 +39,7 @@ vi.mock("@/i18n/navigation", async (importOriginal) => ({
 describe("RequestQuoteScreen", () => {
   beforeEach(() => {
     navigation.push.mockReset();
+    vi.spyOn(profileService, "getCurrent").mockRejectedValue(new Error("Profile unavailable"));
     vi.spyOn(cartService, "get").mockResolvedValue(checkoutItems.map((item) => ({ ...item, quantity: 1 })));
   });
 
@@ -71,7 +76,7 @@ describe("RequestQuoteScreen", () => {
     resolveQuote?.(submission);
     await waitFor(() => expect(navigation.push).toHaveBeenCalledWith("/request-quote/success?reference=RFQ-ABC12345"));
   });
-  it("QUOTE-004 starts with blank identity fields", async () => {
+  it("keeps manual contact entry available when the profile cannot load", async () => {
     renderWithProviders(<RequestQuoteScreen />);
     expect(await screen.findByRole("textbox", { name: "Full name *" })).toHaveValue("");
     expect(screen.getByRole("textbox", { name: "Email address *" })).toHaveValue("");
@@ -100,5 +105,42 @@ describe("RequestQuoteScreen", () => {
 
     expect(await screen.findByText(detail)).toBeInTheDocument();
     expect(navigation.push).not.toHaveBeenCalled();
+  });
+  it("autofills the contact form with the current profile and splits the phone country code", async () => {
+    vi.spyOn(profileService, "getCurrent").mockResolvedValue({
+      ...profileFixture,
+      phone: "+84 901234567",
+      region: "HCM",
+    });
+    renderWithProviders(<RequestQuoteScreen />);
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Full name *" })).toHaveValue(profileFixture.fullName),
+    );
+    expect(screen.getByRole("textbox", { name: "Email address *" })).toHaveValue(profileFixture.email);
+    expect(screen.getByRole("textbox", { name: "Company name" })).toHaveValue(profileFixture.companyName);
+    expect(screen.getByRole("textbox", { name: "Region *" })).toHaveValue("HCM");
+    expect(screen.getByRole("textbox", { name: "Phone no." })).toHaveValue("901234567");
+    expect(screen.getByRole("combobox", { name: "Phone country code" })).toHaveTextContent("+84");
+  });
+
+  it("preserves edited fields when the profile arrives late and fills the remaining fields", async () => {
+    let resolveProfile: ((value: CurrentUser) => void) | undefined;
+    vi.spyOn(profileService, "getCurrent").mockReturnValue(
+      new Promise((resolve) => {
+        resolveProfile = resolve;
+      }),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<RequestQuoteScreen />);
+    await user.type(await screen.findByRole("textbox", { name: "Full name *" }), "Different contact");
+    await user.type(screen.getByRole("textbox", { name: "Phone no." }), "12345678");
+    await act(async () => resolveProfile?.({ ...profileFixture, phone: "+84 901234567" }));
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Email address *" })).toHaveValue(profileFixture.email),
+    );
+    expect(screen.getByRole("textbox", { name: "Full name *" })).toHaveValue("Different contact");
+    expect(screen.getByRole("textbox", { name: "Phone no." })).toHaveValue("12345678");
+    expect(screen.getByRole("combobox", { name: "Phone country code" })).toHaveTextContent("+65");
+    expect(screen.getByRole("textbox", { name: "Email address *" })).toHaveValue(profileFixture.email);
   });
 });

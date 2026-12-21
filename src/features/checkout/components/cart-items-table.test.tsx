@@ -170,3 +170,20 @@ it("CART-010 allows reducing an item whose stock fell below the current quantity
   await interaction.tab();
   expect(update).toHaveBeenCalledExactlyOnceWith(item.id, 2);
 });
+
+it("renders the API thumbnail in the cart table", () => {
+  const thumbnailUrl = "https://uat-api-labdock.365studio.vn/media/public/products/example.jpg";
+  const { container } = renderWithProviders(
+    <CartItemsTable
+      items={[{ ...item, thumbnailUrl }]}
+      selectedIds={[item.id]}
+      onSelectedIdsChange={vi.fn()}
+      onQuantityChange={vi.fn()}
+      onVariantChange={vi.fn()}
+      onRemove={vi.fn()}
+    />,
+  );
+  const image = container.querySelector("img");
+  expect(image).toBeInTheDocument();
+  expect(decodeURIComponent(image?.getAttribute("src") ?? "")).toContain(thumbnailUrl);
+});

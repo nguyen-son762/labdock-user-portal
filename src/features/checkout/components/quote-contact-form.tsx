@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@/i18n/navigation";
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 
 import { CountrySelect } from "@/components/shared/country-select";
 import { Alert } from "@/components/ui/alert";
@@ -11,8 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { countries, getCountryCallingCode } from "@/constants/country-options";
+import { useCurrentUserQuery } from "@/features/profile";
 
 import { createQuoteContactSchema, type QuoteContactValues } from "../schemas/quote.schema";
+import { getNationalPhone } from "../utils/national-phone";
 
 type QuoteContactFormProps = {
   onSubmit: (values: QuoteContactValues) => void;
@@ -23,6 +27,7 @@ type QuoteContactFormProps = {
 export function QuoteContactForm({ onSubmit, pending, error }: QuoteContactFormProps) {
   const t = useTranslations("Checkout");
   const tValidation = useTranslations("Validation");
+  const profileQuery = useCurrentUserQuery();
   const form = useForm<QuoteContactValues>({
     resolver: zodResolver(createQuoteContactSchema(tValidation)),
     defaultValues: {
@@ -35,6 +40,34 @@ export function QuoteContactForm({ onSubmit, pending, error }: QuoteContactFormP
       message: "",
     },
   });
+
+  useEffect(() => {
+    const user = profileQuery.data;
+    if (!user) return;
+
+    const phone = user.phone.trim();
+    const internationalCode = phone.startsWith("+")
+      ? countries
+          .filter(({ dialCode }) => dialCode && phone.startsWith(dialCode))
+          .sort((left, right) => right.dialCode.length - left.dialCode.length)[0]?.dialCode
+      : undefined;
+    const callingCode = internationalCode || getCountryCallingCode(user.country) || "+65";
+    const values = {
+      fullName: user.fullName,
+      email: user.email,
+      companyName: user.companyName,
+      region: user.region ?? "",
+    };
+    for (const name of ["fullName", "email", "companyName", "region"] as const) {
+      const field = form.getFieldState(name);
+      if (!field.isDirty && !field.isTouched && values[name]) form.setValue(name, values[name]);
+    }
+    const phoneFields = [form.getFieldState("phone"), form.getFieldState("phoneCountry")];
+    if (phone && phoneFields.every((field) => !field.isDirty && !field.isTouched)) {
+      form.setValue("phoneCountry", callingCode.replace(/^\+/, ""));
+      form.setValue("phone", getNationalPhone(phone, callingCode));
+    }
+  }, [form, profileQuery.data]);
 
   return (
     <aside className="rounded-xl border border-[#dde2e8] bg-white p-5" aria-labelledby="contact-information-title">
@@ -74,7 +107,6 @@ export function QuoteContactForm({ onSubmit, pending, error }: QuoteContactFormP
                         onValueChange={field.onChange}
                         valueFormat="dialDigits"
                         display="callingCode"
-                        countryCodes={["SG", "VN"]}
                         aria-label={t("phoneCountryCode")}
                         className="bg-white px-2"
                       />

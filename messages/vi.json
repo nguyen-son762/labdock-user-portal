@@ -215,6 +215,13 @@
     "certifiedDescription": "Tuân thủ các tiêu chuẩn và quy định toàn cầu."
   },
   "Auth": {
+    "showPassword": "Hiện {field}",
+    "hidePassword": "Ẩn {field}",
+    "passwordRequirements": "Yêu cầu mật khẩu",
+    "passwordLengthRule": "Ít nhất {min} ký tự",
+    "passwordMatchRule": "Mật khẩu và xác nhận mật khẩu trùng khớp",
+    "requirementMet": "Đã đáp ứng",
+    "requirementUnmet": "Chưa đáp ứng",
     "emailAddress": "Địa chỉ email",
     "validationEmailRequired": "Vui lòng nhập email.",
     "validationEmailInvalid": "Email chưa đúng định dạng.",
@@ -523,6 +530,8 @@
     "cacheDescription": "Dữ liệu truy vấn riêng được xóa khi thay đổi trạng thái xác thực để tránh rò rỉ giữa các phiên."
   },
   "Checkout": {
+    "transferImportantNotice": "Lưu ý quan trọng",
+    "transferImportantNoticeDescription": "Vui lòng chỉ nhấn “Tôi đã chuyển khoản” sau khi bạn đã chuyển tiền thành công cho i-DNA theo thông tin thanh toán được cung cấp. Xin cảm ơn.",
     "cart": "Giỏ hàng",
     "backToProducts": "Quay lại danh sách sản phẩm",
     "loadCartError": "Không thể tải giỏ hàng. Vui lòng thử lại.",
@@ -766,6 +775,7 @@
     "categoryCountUnavailable": "Chưa tải được số lượng"
   },
   "Product": {
+    "requestForQuotation": "Yêu cầu báo giá",
     "loginRequiredTitle": "Yêu cầu đăng nhập",
     "loginRequiredDescription": "Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng hoặc mua ngay.",
     "continueBrowsing": "Tiếp tục xem sản phẩm",

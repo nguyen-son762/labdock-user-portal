@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { apiImageUrlSchema } from "@/lib/media-url";
+
 const guidSchema = z.string().regex(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i, "Invalid identifier.");
 
 const cartVariantSelectionSchema = z.object({
@@ -26,6 +28,7 @@ export const cartApiItemSchema = z.object({
   variantId: guidSchema,
   productId: guidSchema,
   productName: z.string().min(1),
+  thumbnailUrl: apiImageUrlSchema.optional(),
   sku: z.string().min(1),
   quantity: z.number().int().positive(),
   unitPrice: z.number().nonnegative(),
@@ -50,6 +53,7 @@ export const cartItemSchema = z.object({
   variantId: z.string().optional(),
   productId: z.string().optional(),
   productName: z.string().min(1),
+  thumbnailUrl: apiImageUrlSchema.optional(),
   sku: z.string().min(1),
   image: z.string().startsWith("/").optional(),
   unitPrice: z.number().nonnegative(),

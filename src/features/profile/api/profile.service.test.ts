@@ -72,6 +72,11 @@ describe("profileService", () => {
     httpClient.put.mockReset();
   });
 
+  it("preserves region when the profile API provides it", async () => {
+    httpClient.get.mockResolvedValue({ data: { ...profileResponse, region: "HCM" } });
+    await expect(profileService.getCurrent()).resolves.toMatchObject({ region: "HCM" });
+  });
+
   it("loads and maps the authenticated profile contract", async () => {
     httpClient.get.mockResolvedValue({ data: profileResponse });
     const controller = new AbortController();

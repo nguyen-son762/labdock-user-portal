@@ -83,3 +83,22 @@ describe("cart response item metadata", () => {
     expect(() => cartResponseSchema.parse({ ...response, items: [{ ...response.items[0], ...fields }] })).toThrow();
   });
 });
+
+it.each([
+  {
+    thumbnailUrl: "/media/public/products/2026/12/12/example.jpg",
+    expected: "https://uat-api-labdock.365studio.vn/media/public/products/2026/12/12/example.jpg",
+  },
+  {
+    thumbnailUrl: "https://uat-api-labdock.365studio.vn/media/public/products/example.jpg",
+    expected: "https://uat-api-labdock.365studio.vn/media/public/products/example.jpg",
+  },
+  { thumbnailUrl: null, expected: "" },
+  { thumbnailUrl: "", expected: "" },
+])("preserves and resolves API cart thumbnail $thumbnailUrl", ({ thumbnailUrl, expected }) => {
+  const cart = cartResponseSchema.parse({
+    ...response,
+    items: response.items.map((item) => ({ ...item, thumbnailUrl })),
+  });
+  expect(cart.items[0]?.thumbnailUrl).toBe(expected);
+});

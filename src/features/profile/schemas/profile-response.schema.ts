@@ -16,6 +16,7 @@ export const profileAddressSchema = z
 
 export const profileResponseSchema = z.object({
   fullName: z.string().min(1),
+  region: optionalTextSchema.optional(),
   phoneNumber: optionalTextSchema,
   email: z.string().email(),
   companyName: optionalTextSchema,

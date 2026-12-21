@@ -141,7 +141,7 @@ describe("ProductPurchasePanel", () => {
     expect(screen.getByText("ISO 27001")).toBeInTheDocument();
   });
 
-  it("links to login and hides promotions for hidden or missing prices", () => {
+  it("shows Request for Quotation and hides promotions for missing prices", () => {
     renderWithProviders(
       <ProductPurchasePanel
         product={{
@@ -152,11 +152,52 @@ describe("ProductPurchasePanel", () => {
       />,
     );
 
-    expect(screen.getByRole("link", { name: "Login to view Price" })).toHaveAttribute("href", "/login");
+    expect(screen.getByText("Request for Quotation")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Login to view Price" })).not.toBeInTheDocument();
     expect(screen.queryByText("-10%")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Buy now" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Add to cart" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Request a quote" })).toBeEnabled();
+  });
+
+  it.each([null, 0])("disables purchases for guests when unitPrice is %s", async (unitPrice) => {
+    vi.mocked(authService.getSession).mockResolvedValue({ authenticated: false });
+    const add = vi.spyOn(cartService, "add");
+    const user = userEvent.setup();
+    renderWithProviders(
+      <ProductPurchasePanel
+        product={{ ...product, variants: product.variants.map((variant) => ({ ...variant, unitPrice })) }}
+      />,
+    );
+    await waitFor(() => expect(authService.getSession).toHaveBeenCalled());
+    expect(screen.getByText("Request for Quotation")).toBeInTheDocument();
+    const buyNow = screen.getByRole("button", { name: "Buy now" });
+    const addToCart = screen.getByRole("button", { name: "Add to cart" });
+    expect(buyNow).toBeDisabled();
+    expect(addToCart).toBeDisabled();
+    await user.click(buyNow);
+    await user.click(addToCart);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(add).not.toHaveBeenCalled();
+  });
+
+  it("updates the price label and purchase buttons when switching to a priced variant", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <ProductPurchasePanel
+        product={{
+          ...product,
+          variants: product.variants.map((variant, index) => (index === 0 ? { ...variant, unitPrice: null } : variant)),
+        }}
+      />,
+    );
+    expect(screen.getByText("Request for Quotation")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Buy now" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "200ml" }));
+    expect(screen.queryByText("Request for Quotation")).not.toBeInTheDocument();
+    expect(screen.getByText("$180.00")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Buy now" })).toBeEnabled());
+    expect(screen.getByRole("button", { name: "Add to cart" })).toBeEnabled();
   });
 
   it("shows the out-of-stock message below quantity instead of inside the variant button", async () => {

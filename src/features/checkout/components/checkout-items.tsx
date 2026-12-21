@@ -11,8 +11,15 @@ function ProductIdentity({ item }: { item: CheckoutItem }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <div className="relative size-[60px] shrink-0 overflow-hidden rounded-md border border-[#ecf0f3] bg-white">
-        {item.image ? (
-          <Image src={item.image} alt="" fill unoptimized sizes="60px" className="object-cover" />
+        {item.thumbnailUrl || item.image ? (
+          <Image
+            src={item.thumbnailUrl || item.image || ""}
+            alt=""
+            fill
+            unoptimized
+            sizes="60px"
+            className="object-cover"
+          />
         ) : (
           <span className="flex size-full items-center justify-center bg-[#f7f8fa]" aria-hidden="true">
             <Gallery size={24} color="#a3abbd" variant="Linear" />

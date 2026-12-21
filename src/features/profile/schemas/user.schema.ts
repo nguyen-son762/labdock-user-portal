@@ -19,6 +19,7 @@ export const currentUserSchema = z.object({
   deliveryAddress: z.string(),
   postalCode: z.string(),
   country: z.string(),
+  region: z.string().optional(),
   billingSameAsDelivery: z.boolean(),
   billingAddress: addressSchema,
   role: userRoleSchema,

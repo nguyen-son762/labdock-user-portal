@@ -113,8 +113,14 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
                 aria-label={checkoutT("selectProduct", { name: item.productName })}
               />
               <div className="flex size-12 items-center justify-center overflow-hidden rounded-md border border-[#e7e9ed] bg-[#f8f9fa]">
-                {item.image ? (
-                  <Image src={item.image} alt="" width={48} height={48} className="size-full object-contain" />
+                {item.thumbnailUrl || item.image ? (
+                  <Image
+                    src={item.thumbnailUrl || item.image || ""}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="size-full object-contain"
+                  />
                 ) : (
                   <Gallery className="size-5 text-[#a3abbd]" aria-hidden="true" />
                 )}

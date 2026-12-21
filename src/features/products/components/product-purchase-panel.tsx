@@ -87,10 +87,12 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
   const [status, setStatus] = useState("");
   const selectedVariant = product.variants.find((variant) => variant.id === selectedVariantId) ?? defaultVariant;
   const presentation = getProductVariantPresentation(product, selectedVariant);
+  const hasPrice = selectedVariant?.unitPrice != null && selectedVariant.unitPrice > 0;
   const maxQuantity = Math.min(999, selectedVariant?.stockQty ?? 0);
   const exceedsStock = presentation.canPurchase && quantity > maxQuantity;
   const canAddToCart = presentation.canPurchase && !exceedsStock;
-  const purchaseDisabled = sessionQuery.isPending || addCartItem.isPending || (!requiresLogin && !canAddToCart);
+  const purchaseDisabled =
+    !hasPrice || sessionQuery.isPending || addCartItem.isPending || (!requiresLogin && !canAddToCart);
   const quantityMessage =
     selectedVariant && presentation.outOfStock
       ? t("variantOutOfStock")
@@ -140,7 +142,9 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
         ) : null}
         <h1 className="text-2xl font-semibold leading-[1.3] text-[#051a50]">{product.name}</h1>
         <p className="mt-4 flex flex-wrap items-baseline gap-2 text-[32px] font-bold leading-tight text-[#e57a00]">
-          {presentation.priceVisible ? (
+          {!hasPrice ? (
+            t("requestForQuotation")
+          ) : presentation.priceVisible ? (
             <>
               {presentation.price}
               {presentation.originalPrice ? (

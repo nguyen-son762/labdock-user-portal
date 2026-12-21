@@ -41,9 +41,11 @@ export function createVerificationSchema(t: ValidationTranslator = defaultValida
 
 export const verificationSchema = createVerificationSchema();
 
+export const SIGNUP_PASSWORD_MIN_LENGTH = 8;
+
 export function createPasswordSchema(t: ValidationTranslator = defaultValidationTranslator) {
   const passwordFieldsSchema = z.object({
-    password: z.string().min(8, t("passwordMinLength")),
+    password: z.string().min(SIGNUP_PASSWORD_MIN_LENGTH, t("passwordMinLength")),
     confirmPassword: z.string().min(1, t("confirmPasswordRequired")),
   });
 

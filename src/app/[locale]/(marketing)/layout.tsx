@@ -18,7 +18,7 @@ export default async function MarketingLayout({ children }: { children: ReactNod
     <div className="flex min-h-dvh flex-col">
       <MarketingHeader categories={categoriesResult.categories} categoriesError={categoriesResult.hasError} />
       <main className="flex-1">{children}</main>
-      <SiteFooter />
+      <SiteFooter categories={categoriesResult.categories} />
     </div>
   );
 }

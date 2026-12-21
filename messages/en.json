@@ -215,6 +215,13 @@
     "certifiedDescription": "Committed to global standards and compliance."
   },
   "Auth": {
+    "showPassword": "Show {field}",
+    "hidePassword": "Hide {field}",
+    "passwordRequirements": "Password requirements",
+    "passwordLengthRule": "At least {min} characters",
+    "passwordMatchRule": "Password and confirm password match",
+    "requirementMet": "Met",
+    "requirementUnmet": "Not met",
     "emailAddress": "Email address",
     "validationEmailRequired": "Please enter your email.",
     "validationEmailInvalid": "Please enter a valid email address.",
@@ -523,6 +530,8 @@
     "cacheDescription": "Private query data is cleared at authentication boundaries to prevent information leaking across sessions."
   },
   "Checkout": {
+    "transferImportantNotice": "Important notice",
+    "transferImportantNoticeDescription": "Please only click “I've transferred” after you have successfully transferred the payment to i-DNA using the payment details provided. Thank you.",
     "cart": "Cart",
     "backToProducts": "Back to product listing",
     "loadCartError": "We could not load your cart. Please try again.",
@@ -766,6 +775,7 @@
     "categoryCountUnavailable": "Count unavailable"
   },
   "Product": {
+    "requestForQuotation": "Request for Quotation",
     "loginRequiredTitle": "Login required",
     "loginRequiredDescription": "Please log in to add products to your cart or buy now.",
     "continueBrowsing": "Continue browsing",

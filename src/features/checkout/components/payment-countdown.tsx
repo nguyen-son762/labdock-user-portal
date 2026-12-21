@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { CancelPaymentDialog, getOrderPaymentErrorCode, useConfirmTransferMutation } from "@/features/orders";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -104,6 +105,9 @@ export function PaymentCountdown({ orderId, orderNumber, paymentExpiresAt }: Pay
       </p>
       <div className="h-px bg-[#e9eaeb]" />
       <div className="space-y-4">
+        <Alert className="border-amber-300 bg-amber-50 text-amber-900">
+          <p className="leading-5">{t("transferImportantNoticeDescription")}</p>
+        </Alert>
         <Button
           type="button"
           variant="brand"
