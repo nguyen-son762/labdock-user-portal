@@ -215,6 +215,8 @@
     "certifiedDescription": "Tuân thủ các tiêu chuẩn và quy định toàn cầu."
   },
   "Auth": {
+    "postalCode": "Mã bưu chính",
+    "enterPostalCode": "Nhập mã bưu chính",
     "showPassword": "Hiện {field}",
     "hidePassword": "Ẩn {field}",
     "passwordRequirements": "Yêu cầu mật khẩu",

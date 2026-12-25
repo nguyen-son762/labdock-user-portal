@@ -52,7 +52,7 @@ describe.each([
   it("translates signup required fields", () => {
     expectIssue(
       createSignupSchema(t),
-      { company: "", fullName: "", email: "", phoneCode: "", phone: "", country: "", region: "", address: "" },
+      { company: "", fullName: "", email: "", phoneCode: "", phone: "", country: "", postalCode: "", address: "" },
       ["fullName"],
       t("signupFullNameRequired"),
     );

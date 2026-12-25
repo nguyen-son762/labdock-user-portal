@@ -19,7 +19,7 @@ export function Field({
   required = false,
   className,
 }: {
-  name: "company" | "fullName" | "email" | "region" | "address";
+  name: "company" | "fullName" | "email" | "postalCode" | "address";
   label: string;
   placeholder: string;
   control: Control<SignupValues>;
@@ -46,8 +46,8 @@ export function Field({
                     ? "name"
                     : name === "address"
                       ? "street-address"
-                      : name === "region"
-                        ? "address-level1"
+                      : name === "postalCode"
+                        ? "postal-code"
                         : "organization"
               }
               className={inputClassName}

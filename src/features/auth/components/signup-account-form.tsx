@@ -58,7 +58,13 @@ export function SignupAccountForm({ form, signupMutation, onSubmit, errorMessage
           />
           <PhoneField control={form.control} />
           <CountryField label={t("country")} placeholder={t("selectPlease")} control={form.control} required />
-          <Field name="region" label={t("region")} placeholder={t("enterRegion")} control={form.control} required />
+          <Field
+            name="postalCode"
+            label={t("postalCode")}
+            placeholder={t("enterPostalCode")}
+            control={form.control}
+            required
+          />
           <Field
             name="address"
             label={t("address")}

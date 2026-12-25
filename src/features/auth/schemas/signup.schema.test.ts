@@ -11,7 +11,7 @@ describe("signupSchema", () => {
       phoneCode: "+65",
       phone: "91234567",
       country: "SG",
-      region: "SG",
+      postalCode: "128424",
       address: "  1 Science Park Road  ",
     });
 
@@ -32,7 +32,7 @@ describe("signupSchema", () => {
       phoneCode: "+65",
       phone: "123",
       country: "",
-      region: "",
+      postalCode: "",
       address: "",
     });
 

@@ -57,7 +57,7 @@ export function SignupForm() {
       phoneCode: "+65",
       phone: "",
       country: "",
-      region: "",
+      postalCode: "",
       address: "",
     },
   });

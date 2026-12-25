@@ -47,7 +47,7 @@ async function reachPasswordStep() {
   await user.type(screen.getByLabelText("Phone number"), "0901234567");
   await user.click(screen.getByRole("combobox", { name: "Country *" }));
   await user.click(screen.getByRole("option", { name: "Vietnam" }));
-  await user.type(screen.getByLabelText("Region *"), "HCM");
+  await user.type(screen.getByLabelText("Postal Code *"), "700000");
   await user.type(screen.getByLabelText("Address *"), "1 Nguyen Hue");
   await user.click(screen.getByRole("button", { name: "Send OTP" }));
   await screen.findByRole("heading", { name: "Verify your email" });
@@ -88,7 +88,7 @@ describe("SignupForm", () => {
         phoneCode: "+84",
         phone: "0901234567",
         country: "VN",
-        region: "HCM",
+        postalCode: "700000",
         address: "1 Nguyen Hue",
       },
       expect.anything(),

@@ -215,6 +215,8 @@
     "certifiedDescription": "Committed to global standards and compliance."
   },
   "Auth": {
+    "postalCode": "Postal Code",
+    "enterPostalCode": "Enter postal code",
     "showPassword": "Show {field}",
     "hidePassword": "Hide {field}",
     "passwordRequirements": "Password requirements",

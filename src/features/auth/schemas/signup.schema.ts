@@ -19,7 +19,7 @@ export function createSignupSchema(t: ValidationTranslator = defaultValidationTr
       .trim()
       .regex(/^\d{6,15}$/, t("phoneInvalid")),
     country: z.string().regex(/^[A-Z]{2}$/, t("countryRequired")),
-    region: z.string().trim().min(1, t("signupRegionRequired")),
+    postalCode: z.string().trim().min(1, t("postalCodeRequired")),
     address: z.string().trim().min(1, t("addressRequired")),
   });
 }

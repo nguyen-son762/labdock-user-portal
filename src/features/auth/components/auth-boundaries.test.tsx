@@ -38,8 +38,8 @@ const signupCases: [string, string, string, boolean][] = [
   ["AUTH-017", "company", "  QA Lab  ", true],
   ["AUTH-018", "fullName", "   ", false],
   ["AUTH-019", "fullName", "  QA Lab  ", true],
-  ["AUTH-020", "region", "   ", false],
-  ["AUTH-021", "region", "  QA Lab  ", true],
+  ["AUTH-020", "postalCode", "   ", false],
+  ["AUTH-021", "postalCode", "  QA Lab  ", true],
   ["AUTH-022", "address", "   ", false],
   ["AUTH-023", "address", "  QA Lab  ", true],
   [
@@ -63,7 +63,7 @@ const signupCases: [string, string, string, boolean][] = [
 const signupLabels: Record<string, RegExp> = {
   company: /^Company name/,
   fullName: /^Full name/,
-  region: /^Region/,
+  postalCode: /^Postal Code/,
   address: /^Address/,
   phone: /^Phone number/,
 };
@@ -77,7 +77,7 @@ function SignupFixture() {
       phoneCode: "+84",
       phone: "901234567",
       country: "VN",
-      region: "Ho Chi Minh",
+      postalCode: "700000",
       address: "123 Test Street",
     },
   });

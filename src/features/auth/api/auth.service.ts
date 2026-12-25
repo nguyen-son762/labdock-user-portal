@@ -67,7 +67,8 @@ export const authService = {
       phone: toInternationalPhone(values.phoneCode, values.phone),
       email: values.email,
       country: values.country,
-      region: values.region,
+      region: "",
+      postalCode: values.postalCode,
       address: values.address,
     });
     return signupStartResponseSchema.parse(response.data);

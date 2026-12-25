@@ -70,7 +70,7 @@ describe("authService", () => {
       phone: "0901234567",
       email: "user@labdock.local",
       country: "VN",
-      region: "HCM",
+      postalCode: "700000",
       address: "1 Nguyen Hue",
     });
 
@@ -80,7 +80,8 @@ describe("authService", () => {
       phone: "+84901234567",
       email: "user@labdock.local",
       country: "VN",
-      region: "HCM",
+      region: "",
+      postalCode: "700000",
       address: "1 Nguyen Hue",
     });
     expect(result).toEqual(signupChallenge);
