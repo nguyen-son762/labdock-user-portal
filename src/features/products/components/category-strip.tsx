@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "iconsax-reactjs";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -44,7 +45,7 @@ export function CategoryStrip({
 
   return (
     <section aria-labelledby="categories-title">
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <Heading id="categories-title" className="text-xl font-medium leading-[30px] text-[#0f3678]">
           {title}
         </Heading>
@@ -61,14 +62,14 @@ export function CategoryStrip({
       <Swiper
         modules={[A11y, Autoplay, Grid]}
         slidesPerView={1.4}
-        spaceBetween={8}
+        spaceBetween={16}
         grid={{ rows: 2, fill: "row" }}
         watchOverflow
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
+        autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: false }}
         a11y={{ containerMessage: t("categoryCarousel") }}
         breakpoints={{
-          640: { slidesPerView: 3, grid: { rows: 2, fill: "row" } },
-          1024: { slidesPerView: 5, grid: { rows: 2, fill: "row" } },
+          640: { slidesPerView: 3, spaceBetween: 16, grid: { rows: 2, fill: "row" } },
+          1024: { slidesPerView: 5, spaceBetween: 20, grid: { rows: 2, fill: "row" } },
         }}
         onSwiper={(instance) => {
           setSwiper(instance);
@@ -97,21 +98,36 @@ export function CategoryStrip({
                 href={href}
                 aria-current={selected ? "true" : undefined}
                 className={cn(
-                  "flex min-h-[66px] items-center gap-2 rounded-lg p-2 ring-1 ring-inset transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990]",
-                  selected ? "bg-[#eaf2f9] ring-[#2f7bc4]" : "bg-[#F5F7F8] ring-transparent hover:bg-[#eaf2f9]",
+                  "group flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164990] focus-visible:ring-inset",
+                  selected ? "border-[#2f7bc4] bg-[#f4f9fd]" : "border-[#e4e7ec] hover:border-[#2f7bc4]",
                 )}
               >
-                <span className="relative size-8 shrink-0 overflow-hidden rounded bg-white">
-                  <Image src={thumbnail} alt="" fill unoptimized sizes="32px" className="object-contain p-0.5" />
+                <span className="relative block aspect-[8/5] w-full shrink-0 overflow-hidden bg-[#f5f7f8]">
+                  <Image
+                    src={thumbnail}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1280px) 240px, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 75vw"
+                    className="object-cover"
+                  />
                 </span>
-                <span className="min-w-0">
-                  <strong className="line-clamp-2 text-[13px] font-medium leading-4 text-[#092661]">
+                <span className="flex min-h-[104px] flex-1 flex-col gap-4 p-3">
+                  <strong className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-[#092661]">
                     {category.name}
                   </strong>
-                  <span className="block text-xs leading-[18px] text-[#73798f]">
-                    {category.productCount === undefined
-                      ? t("categoryCountUnavailable")
-                      : t("productCount", { count: category.productCount })}
+                  <span className="mt-auto flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#f1f3f5] px-2 py-0.5 text-xs leading-4 text-[#73798f]">
+                      {category.productCount === undefined
+                        ? t("categoryCountUnavailable")
+                        : t("productCount", { count: category.productCount })}
+                    </span>
+                    <span
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#f7fafc] text-[#407c91] transition-colors group-hover:bg-[#eaf2f9]"
+                      aria-hidden="true"
+                    >
+                      <ArrowRight className="size-4" />
+                    </span>
                   </span>
                 </span>
               </Link>
