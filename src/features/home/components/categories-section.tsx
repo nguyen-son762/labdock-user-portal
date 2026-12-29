@@ -163,8 +163,8 @@ export function CategoriesSection({ categories }: { categories: readonly HomeCat
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#08265f]/80 via-transparent to-[#08265f]/15" />
               <div className="relative">
-                <p className="text-[40px] font-bold">10,000+</p>
-                <p className="text-[20px] font-medium">{t("verifiedProducts")}</p>
+                <p className="text-[41px] font-bold">10,000+</p>
+                <p className="text-[21px] font-medium">{t("verifiedProducts")}</p>
                 <div className="mt-4 flex flex-wrap gap-2 rounded-full bg-[linear-gradient(90deg,rgba(255,255,255,0.24)_0%,rgba(255,255,255,0)_100%)] text-xs text-[#164990] p-1">
                   <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1">
                     <Verify className="size-4 text-[#3eb584]" variant="Bold" aria-hidden="true" /> ISO Certified

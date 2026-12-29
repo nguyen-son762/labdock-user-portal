@@ -50,7 +50,7 @@ export function AuthStepper({ activeStep, steps, ariaLabel }: AuthStepperProps) 
             >
               {label}
             </span>
-            <span className={`text-[13px] leading-[1.2] ${active || done ? "text-[#0f3678]" : "text-[#868da5]"}`}>
+            <span className={`text-[14px] leading-[1.2] ${active || done ? "text-[#0f3678]" : "text-[#868da5]"}`}>
               {description}
             </span>
           </li>

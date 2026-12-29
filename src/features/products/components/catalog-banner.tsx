@@ -28,7 +28,7 @@ export function CatalogBanner({ total }: { total: number }) {
       <div className="container flex min-h-[300px] flex-col justify-center py-8">
         <h1
           id="catalog-banner-title"
-          className="text-3xl font-semibold tracking-tight sm:text-[40px] sm:leading-[48px]"
+          className="text-3xl font-semibold tracking-tight sm:text-[41px] sm:leading-[48px]"
         >
           {t("productCount", { count: total })}
         </h1>

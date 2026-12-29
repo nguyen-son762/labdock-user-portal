@@ -24,7 +24,7 @@ export function ProfileSidebar({ user }: { user: CurrentUser }) {
           />
         </div>
         <div className="text-center">
-          <h2 className="text-2xl font-semibold text-[#0f3678] sm:text-[32px]">{user.fullName}</h2>
+          <h2 className="text-2xl font-semibold text-[#0f3678] sm:text-[33px]">{user.fullName}</h2>
           <p className="mt-1 text-sm text-[#73798f]">
             {t("memberSince", {
               date: format.dateTime(new Date(user.joinedAt), { month: "short", year: "numeric", timeZone: "UTC" }),

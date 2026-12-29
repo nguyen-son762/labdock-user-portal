@@ -40,7 +40,7 @@ export function ProfileScreen() {
   return (
     <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-6 sm:px-10 xl:px-[100px]">
       <Breadcrumbs items={[{ label: t("home"), href: "/" }, { label: t("title") }]} />
-      <h1 className="mb-4 mt-3 text-[32px] font-semibold leading-none text-[#0f3678]">{t("title")}</h1>
+      <h1 className="mb-4 mt-3 text-[33px] font-semibold leading-none text-[#0f3678]">{t("title")}</h1>
       {currentUserQuery.isPending ? <ProfileLoading /> : null}
       {currentUserQuery.isError ? (
         <AccountErrorState error={currentUserQuery.error} onRetry={() => void currentUserQuery.refetch()} />

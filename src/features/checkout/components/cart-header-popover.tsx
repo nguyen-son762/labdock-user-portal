@@ -47,7 +47,7 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
             <ShoppingCart className="size-5" variant="Bold" aria-hidden="true" />
             <span
               aria-hidden="true"
-              className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[10px] font-semibold"
+              className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[11px] font-semibold"
             >
               {items.length}
             </span>
@@ -61,12 +61,12 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
           >
             <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10">
               <ShoppingCart className="size-4" variant="Bold" aria-hidden="true" />
-              <span className="absolute -right-1 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[10px] font-semibold leading-none">
+              <span className="absolute -right-1 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[11px] font-semibold leading-none">
                 {items.length}
               </span>
             </span>
             <span className="flex flex-col text-left leading-none">
-              <span className="text-[13px] leading-[17px]">{t("cart")}</span>
+              <span className="text-[14px] leading-[17px]">{t("cart")}</span>
               <strong className="whitespace-nowrap text-sm leading-[18px]">
                 {formatCurrency(totals.subtotal, items[0]?.currency)}
               </strong>
@@ -130,8 +130,8 @@ export function CartHeaderPopover({ variant = "full" }: { variant?: "full" | "co
                 <strong className="mt-1 block text-sm text-[#e57a00]">
                   {formatCurrency(item.lineTotal ?? item.unitPrice * item.quantity, item.currency)}
                 </strong>
-                <p className="mt-1 truncate text-[11px] text-[#868da5]">SKU: {item.sku}</p>
-                <p className="text-[11px] text-[#868da5]">
+                <p className="mt-1 truncate text-[12px] text-[#868da5]">SKU: {item.sku}</p>
+                <p className="text-[12px] text-[#868da5]">
                   {checkoutT("unitPrice")}: {formatCurrency(item.unitPrice, item.currency)} × {item.quantity}
                 </p>
               </div>

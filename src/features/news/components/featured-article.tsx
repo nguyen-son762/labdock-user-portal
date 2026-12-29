@@ -32,7 +32,7 @@ export function FeaturedArticle({
               {formatNewsDate(article.startDate, locale)}
             </time>
           </div>
-          <h3 className="text-[28px] font-semibold leading-[1.3] text-[#0f3678] transition-colors group-hover:text-[#1f5fa8] lg:text-[32px]">
+          <h3 className="text-[29px] font-semibold leading-[1.3] text-[#0f3678] transition-colors group-hover:text-[#1f5fa8] lg:text-[33px]">
             {article.title}
           </h3>
           {article.description ? (

@@ -151,7 +151,7 @@ export function CategorySidebar({ categories, isLoading = false, hasError = fals
                             </span>
                           )}
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[15px] font-medium leading-5">{category.name}</span>
+                            <span className="block text-[16px] font-medium leading-5">{category.name}</span>
                             {category.productCount !== undefined ? (
                               <span className="mt-0.5 block text-xs text-[#868da5]">
                                 {t("categoryProductCount", { count: category.productCount })}

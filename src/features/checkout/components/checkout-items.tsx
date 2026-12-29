@@ -28,7 +28,7 @@ function ProductIdentity({ item }: { item: CheckoutItem }) {
       </div>
       <div className="min-w-0">
         <p className="line-clamp-2 text-xs font-semibold leading-4 text-[#164990]">{item.productName}</p>
-        <p className="mt-1 text-[10px] text-[#868da5]">{t("categoryNumber", { number: item.sku })}</p>
+        <p className="mt-1 text-[11px] text-[#868da5]">{t("categoryNumber", { number: item.sku })}</p>
       </div>
     </div>
   );
@@ -52,22 +52,22 @@ export function CheckoutItems({ items }: { items: CheckoutItem[] }) {
           <article key={item.id} className="grid gap-3 py-4 sm:grid-cols-[2.2fr_1fr_0.75fr_1fr] sm:items-center">
             <ProductIdentity item={item} />
             <div className="flex items-center justify-between sm:block">
-              <span className="text-[10px] font-medium text-[#868da5] sm:hidden">{t("price")}</span>
+              <span className="text-[11px] font-medium text-[#868da5] sm:hidden">{t("price")}</span>
               <p className="text-xs font-medium text-[#051a50]">
                 {formatCurrency(item.unitPrice, item.currency)}
                 {item.originalPrice ? (
-                  <span className="block text-[10px] font-normal text-[#a3abbd] line-through">
+                  <span className="block text-[11px] font-normal text-[#a3abbd] line-through">
                     {formatCurrency(item.originalPrice, item.currency)}
                   </span>
                 ) : null}
               </p>
             </div>
             <div className="flex items-center justify-between text-xs text-[#051a50] sm:block">
-              <span className="text-[10px] font-medium text-[#868da5] sm:hidden">{t("quantity")}</span>
+              <span className="text-[11px] font-medium text-[#868da5] sm:hidden">{t("quantity")}</span>
               <span>×{item.quantity}</span>
             </div>
             <div className="flex items-center justify-between text-xs text-[#051a50] sm:block">
-              <span className="text-[10px] font-medium text-[#868da5] sm:hidden">{t("option")}</span>
+              <span className="text-[11px] font-medium text-[#868da5] sm:hidden">{t("option")}</span>
               <span>{getCartItemOption(item)}</span>
             </div>
           </article>

@@ -27,7 +27,7 @@ export function QuoteCard() {
             {t("quoteAction")} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Button>
-        <div className="mt-6 flex flex-wrap gap-2 text-[10px]">
+        <div className="mt-6 flex flex-wrap gap-2 text-[11px]">
           {[t("isoCertified"), t("coaAvailable")].map((label) => (
             <span key={label} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1">
               <Verify className="size-3 text-[#85d5bb]" variant="Bold" aria-hidden="true" /> {label}

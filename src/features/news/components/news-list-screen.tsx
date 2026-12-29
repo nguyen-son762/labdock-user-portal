@@ -29,7 +29,7 @@ export function NewsListScreen({
           {highlights === null ? <Alert>{t("highlightsLoadError")}</Alert> : null}
           {highlights && highlights.news.length > 0 ? (
             <section aria-labelledby="top-highlight-heading">
-              <h2 id="top-highlight-heading" className="text-[32px] font-semibold leading-none text-[#0f3678]">
+              <h2 id="top-highlight-heading" className="text-[33px] font-semibold leading-none text-[#0f3678]">
                 {t("highlight")}
               </h2>
               <NewsHighlightCarousel>

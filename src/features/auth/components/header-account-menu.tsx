@@ -52,7 +52,7 @@ export function HeaderAccountMenu({ account, compact = false }: HeaderAccountMen
           {!compact ? (
             <>
               <span className="min-w-0 flex-1 text-left leading-none">
-                <strong className="block truncate text-[13px] leading-[17px]">{account.fullName}</strong>
+                <strong className="block truncate text-[14px] leading-[17px]">{account.fullName}</strong>
                 <span className="block truncate text-xs font-normal leading-[18px]">{account.email}</span>
               </span>
             </>

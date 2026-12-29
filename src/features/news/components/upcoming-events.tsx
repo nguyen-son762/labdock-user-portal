@@ -76,7 +76,7 @@ export function UpcomingEvents({ events }: { events: HighlightedArticle[] }) {
                       new Date(event.startDate),
                     )}
                   </span>
-                  <span className="py-1 text-[32px] font-semibold leading-10 text-black">
+                  <span className="py-1 text-[33px] font-semibold leading-10 text-black">
                     {new Intl.DateTimeFormat(dateLocale, { day: "2-digit", timeZone: "UTC" }).format(
                       new Date(event.startDate),
                     )}

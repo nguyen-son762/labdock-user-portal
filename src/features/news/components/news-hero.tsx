@@ -18,7 +18,7 @@ export function NewsHero() {
       <div className="mx-auto flex max-w-[472px] flex-col items-center gap-4 text-center">
         <Breadcrumbs items={[{ label: t("home"), href: "/" }, { label: t("title") }]} />
         <div className="space-y-3">
-          <h1 className="text-[32px] font-semibold leading-none text-[#0f3678]">{t("title")}</h1>
+          <h1 className="text-[33px] font-semibold leading-none text-[#0f3678]">{t("title")}</h1>
           <p className="text-sm leading-5 text-[#051a50]">{t("description")}</p>
         </div>
       </div>

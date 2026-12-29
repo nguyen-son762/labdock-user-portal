@@ -141,7 +141,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
           </span>
         ) : null}
         <h1 className="text-2xl font-semibold leading-[1.3] text-[#051a50]">{product.name}</h1>
-        <p className="mt-4 flex flex-wrap items-baseline gap-2 text-[32px] font-bold leading-tight text-[#e57a00]">
+        <p className="mt-4 flex flex-wrap items-baseline gap-2 text-[33px] font-bold leading-tight text-[#e57a00]">
           {!hasPrice ? (
             t("requestForQuotation")
           ) : presentation.priceVisible ? (

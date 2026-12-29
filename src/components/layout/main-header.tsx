@@ -57,12 +57,12 @@ function AccountSummary({ account }: { account?: HeaderAccount }) {
       <span className="flex flex-col text-left leading-none">
         {account ? (
           <>
-            <strong className="max-w-[76px] truncate text-[13px] leading-[17px]">{account.fullName}</strong>
+            <strong className="max-w-[76px] truncate text-[14px] leading-[17px]">{account.fullName}</strong>
             <span className="max-w-[76px] truncate text-xs font-normal leading-[18px]">{account.email}</span>
           </>
         ) : (
           <>
-            <span className="text-[13px] leading-[17px]">{t("signIn")}</span>
+            <span className="text-[14px] leading-[17px]">{t("signIn")}</span>
             <strong className="text-sm leading-[18px]">{t("account")}</strong>
           </>
         )}
@@ -83,13 +83,13 @@ function CartSummary() {
         <ShoppingCart className="size-4" variant="Bold" aria-hidden="true" />
         <span
           aria-hidden="true"
-          className="absolute -right-1 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[10px] font-semibold leading-none"
+          className="absolute -right-1 -top-0.5 flex size-4 items-center justify-center rounded-full bg-[#e57a00] text-[11px] font-semibold leading-none"
         >
           2
         </span>
       </span>
       <span className="flex flex-col text-left leading-none">
-        <span className="text-[13px] leading-[17px]">{t("cart")}</span>
+        <span className="text-[14px] leading-[17px]">{t("cart")}</span>
         <strong className="whitespace-nowrap text-sm leading-[18px]">S$200.00</strong>
       </span>
     </Link>
@@ -156,7 +156,7 @@ export function MainHeader({
       </div>
 
       <div className="relative z-10 mx-auto h-full max-w-[1440px]">
-        <div className="flex h-9 items-center justify-between border-b border-white/10 px-5 text-[13px] font-medium sm:px-10 xl:px-20">
+        <div className="flex h-9 items-center justify-between border-b border-white/10 px-5 text-[14px] font-medium sm:px-10 xl:px-20">
           <nav aria-label={t("secondaryNavigation")} className="flex items-center gap-4 sm:gap-6">
             {topLinks.map(({ key, icon: Icon, href }) => (
               <Link
@@ -227,7 +227,7 @@ export function MainHeader({
               <Shop className="size-4" aria-hidden="true" />
             </span>
             <span className="flex flex-col items-start gap-px text-left leading-none">
-              <strong className="text-[13px] leading-[16px]">{t("sell")}</strong>
+              <strong className="text-[14px] leading-[16px]">{t("sell")}</strong>
               <span className="text-xs font-normal leading-[15px]">{t("partner")}</span>
             </span>
           </Button>

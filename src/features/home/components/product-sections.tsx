@@ -46,7 +46,7 @@ export function OutstandingProducts({ products }: { products: readonly Product[]
           />
           <h2
             id="outstanding-products-title"
-            className="absolute left-1/2 top-0 z-10 flex h-[70px] w-[min(430px,80%)] -translate-x-1/2 items-center justify-center text-2xl font-semibold text-white lg:text-[28px]"
+            className="absolute left-1/2 top-0 z-10 flex h-[70px] w-[min(430px,80%)] -translate-x-1/2 items-center justify-center text-2xl font-semibold text-white lg:text-[29px]"
           >
             <svg
               aria-hidden="true"

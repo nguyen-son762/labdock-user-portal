@@ -8,7 +8,7 @@ export function AboutValues() {
   const advantageKeys = ["advantage1", "advantage2", "advantage3", "advantage4"] as const;
   return (
     <section className="rounded-lg bg-white p-4" aria-labelledby="about-values-title">
-      <h2 id="about-values-title" className="text-[28px] font-semibold leading-tight text-[#0f3678] sm:text-[32px]">
+      <h2 id="about-values-title" className="text-[29px] font-semibold leading-tight text-[#0f3678] sm:text-[33px]">
         {t("whyChoose")}
       </h2>
       <ul className="mt-4 space-y-4">

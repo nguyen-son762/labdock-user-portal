@@ -87,12 +87,12 @@ export function PaymentCountdown({ orderId, orderNumber, paymentExpiresAt }: Pay
         {units.map((unit, index) => (
           <div key={unit.label} className="contents">
             {index > 0 ? (
-              <span aria-hidden="true" className="flex h-16 items-center text-[32px] font-semibold">
+              <span aria-hidden="true" className="flex h-16 items-center text-[33px] font-semibold">
                 :
               </span>
             ) : null}
             <div className="flex min-w-0 flex-col items-center gap-1.5">
-              <span className="flex h-16 w-[60px] items-center justify-center rounded-lg border border-[#efa33b] bg-white text-[32px] font-semibold tabular-nums min-[375px]:w-[72px]">
+              <span className="flex h-16 w-[60px] items-center justify-center rounded-lg border border-[#efa33b] bg-white text-[33px] font-semibold tabular-nums min-[375px]:w-[72px]">
                 {unit.value}
               </span>
               <span className="text-sm leading-5 text-[#73798f]">{unit.label}</span>

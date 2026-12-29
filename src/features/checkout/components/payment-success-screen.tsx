@@ -69,7 +69,7 @@ export function PaymentSuccessScreen({ orderId }: { orderId: string }) {
                   />
                 </span>
               </span>
-              <h1 className="text-[32px] font-semibold leading-[1.2] text-[#0f3678]">{t("paymentSuccess")}</h1>
+              <h1 className="text-[33px] font-semibold leading-[1.2] text-[#0f3678]">{t("paymentSuccess")}</h1>
             </div>
             <div className="flex w-full flex-col items-center gap-2 text-sm leading-5">
               <p>{t("thankYou")}</p>

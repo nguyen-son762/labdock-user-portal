@@ -9,7 +9,7 @@ import type { CurrentUser } from "../schemas/user.schema";
 function Detail({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) {
   return (
     <div className={wide ? "sm:col-span-2" : undefined}>
-      <dt className="text-[13px] leading-[18px] text-[#73798f]">{label}</dt>
+      <dt className="text-[14px] leading-[18px] text-[#73798f]">{label}</dt>
       <dd className="mt-1 break-words text-sm leading-5 text-[#051a50]">{value}</dd>
     </div>
   );

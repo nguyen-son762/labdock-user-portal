@@ -36,7 +36,7 @@ export function AuthShell({ children, heroTitle = "Welcome back to LABDOCK", car
         </div>
         {heroTitle ? (
           <div className="relative z-10 flex h-[215px] items-center justify-center p-6">
-            <h1 className="max-w-[343px] text-center text-[32px] font-semibold leading-tight text-white">
+            <h1 className="max-w-[343px] text-center text-[33px] font-semibold leading-tight text-white">
               {heroTitle}
             </h1>
           </div>

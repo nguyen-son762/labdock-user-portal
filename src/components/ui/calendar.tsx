@@ -32,7 +32,7 @@ function Calendar({ className, classNames, showOutsideDays = true, components, .
         ),
         [UI.MonthGrid]: "w-full border-collapse space-y-1",
         [UI.Weekdays]: "flex",
-        [UI.Weekday]: "w-9 rounded-md text-center text-[0.8rem] font-normal text-muted-foreground",
+        [UI.Weekday]: "w-9 rounded-md text-center text-[calc(0.8rem_+_1px)] font-normal text-muted-foreground",
         [UI.Week]: "mt-2 flex w-full",
         [UI.Day]: "relative size-9 p-0 text-center text-sm [&:has([aria-selected])]:bg-accent",
         [UI.DayButton]: cn(buttonVariants({ variant: "ghost" }), "size-9 p-0 font-normal aria-selected:opacity-100"),

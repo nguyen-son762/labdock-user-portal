@@ -47,7 +47,7 @@ export function RfqsTable({
     <section className="overflow-hidden rounded-xl border border-[#dde2e8] bg-white" aria-label={t("tableLabel")}>
       <div className="hidden md:block">
         <Table className="text-[#051a50]">
-          <TableHeader className="bg-[#ecf0f3] [&_th]:h-[52px] [&_th]:border-r [&_th]:border-white [&_th]:px-6 [&_th]:text-[13px] [&_th]:font-medium [&_th]:text-[#051a50] [&_th:last-child]:border-0">
+          <TableHeader className="bg-[#ecf0f3] [&_th]:h-[52px] [&_th]:border-r [&_th]:border-white [&_th]:px-6 [&_th]:text-[14px] [&_th]:font-medium [&_th]:text-[#051a50] [&_th:last-child]:border-0">
             <TableRow className="border-[#dde2e8] hover:bg-[#ecf0f3]">
               <TableHead className="w-[14%]">{t("number")}</TableHead>
               <TableHead className="w-[14%]">{t("dateSubmitted")}</TableHead>

@@ -52,7 +52,7 @@ function PromoCard({ event = false }: { event?: boolean }) {
       />
       <div className="absolute inset-0  " />
       <div className="relative flex h-full min-h-[250px] max-w-lg flex-col justify-end p-6 lg:min-h-[300px]">
-        <span className="mb-2 w-fit rounded bg-[#a24e00] px-1.5 py-0.5 text-[10px] font-semibold uppercase">
+        <span className="mb-2 w-fit rounded bg-[#a24e00] px-1.5 py-0.5 text-[11px] font-semibold uppercase">
           {event ? t("upcomingEvent") : t("lowStock")}
         </span>
         <h2 className="max-w-md text-xl font-semibold leading-tight lg:text-2xl">
@@ -106,8 +106,8 @@ function HomepageBannerCard({ banner }: { banner: HomeBanner }) {
   const isLeft = banner.type === "Left";
   const formattedDate = banner.dateTime
     ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(
-      new Date(banner.dateTime),
-    )
+        new Date(banner.dateTime),
+      )
     : null;
   const hasMetadata = Boolean(banner.location || formattedDate);
   const hasContent = Boolean(
@@ -135,7 +135,7 @@ function HomepageBannerCard({ banner }: { banner: HomeBanner }) {
           {banner.badge ? (
             <span
               className={cn(
-                "mb-2 inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase",
+                "mb-2 inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase",
                 isLeft ? "bg-[#a24e00]" : "bg-[#2263a0]",
               )}
             >
@@ -158,7 +158,7 @@ function HomepageBannerCard({ banner }: { banner: HomeBanner }) {
           {hasMetadata ? (
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/90">
               {banner.location ? (
-                <span className="inline-flex items-center gap-1.5 text-[13px]">
+                <span className="inline-flex items-center gap-1.5 text-[14px]">
                   <Location className="size-[14px]" variant="Bold" aria-hidden="true" />
                   {banner.location}
                 </span>
@@ -200,7 +200,7 @@ export function HeroSection({ banners }: { banners: readonly HomeBanner[] }) {
         <div className="max-w-[820px]">
           <h1
             id="home-hero-title"
-            className="max-w-[433px] text-xl font-semibold leading-[1.12] text-[#051a50] lg:text-[32px] lg:leading-[42px]"
+            className="max-w-[433px] text-xl font-semibold leading-[1.12] text-[#051a50] lg:text-[33px] lg:leading-[42px]"
           >
             {t("heroTitle")}
           </h1>

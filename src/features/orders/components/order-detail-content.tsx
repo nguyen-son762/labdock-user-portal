@@ -27,7 +27,7 @@ export function OrderDetailContent({ order }: { order: OrderDetail }) {
     <div className="mt-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <h1 className="break-all text-[28px] font-semibold leading-10 text-[#0f3678] sm:text-[32px]">
+          <h1 className="break-all text-[29px] font-semibold leading-10 text-[#0f3678] sm:text-[33px]">
             #{order.orderNumber}
           </h1>
           <OrderStatusBadge status={order.status} />

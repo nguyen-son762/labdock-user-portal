@@ -52,7 +52,7 @@ export function RfqsFilters({
       <Select value={status ?? ALL_STATUSES_VALUE} onValueChange={handleStatusValueChange}>
         <SelectTrigger
           aria-label={t("filterByStatus")}
-          className="h-11 w-full rounded-full border-[#dde2e8] bg-white px-3.5 text-[13px] font-medium text-[#051a50] shadow-[0_1px_1px_rgba(10,13,18,0.05)] sm:w-[132px] [&>svg]:size-5 [&>svg]:opacity-100"
+          className="h-11 w-full rounded-full border-[#dde2e8] bg-white px-3.5 text-[14px] font-medium text-[#051a50] shadow-[0_1px_1px_rgba(10,13,18,0.05)] sm:w-[132px] [&>svg]:size-5 [&>svg]:opacity-100"
         >
           <SelectValue placeholder={t("status")} />
         </SelectTrigger>

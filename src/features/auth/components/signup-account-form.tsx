@@ -23,7 +23,7 @@ export function SignupAccountForm({ form, signupMutation, onSubmit, errorMessage
   return (
     <>
       <div className="w-full pt-8 sm:pt-10">
-        <h2 className="text-[32px] font-semibold leading-[43px] text-[var(--auth-ink)]">{t("signUp")}</h2>
+        <h2 className="text-[33px] font-semibold leading-[43px] text-[var(--auth-ink)]">{t("signUp")}</h2>
         <p className="mt-2 text-base leading-6 text-[#868da5]">{t("signUpSubtitle")}</p>
       </div>
       <Form {...form}>

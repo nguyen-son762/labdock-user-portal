@@ -43,7 +43,7 @@ export function PaymentScreen({ orderId }: { orderId: string }) {
             { label: t("payment") },
           ]}
         />
-        <h1 className="mt-3 text-[32px] font-semibold leading-[44px] text-[#0f3678]">{t("payment")}</h1>
+        <h1 className="mt-3 text-[33px] font-semibold leading-[44px] text-[#0f3678]">{t("payment")}</h1>
         {isLoadingPayment ? (
           <div
             className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_392px]"

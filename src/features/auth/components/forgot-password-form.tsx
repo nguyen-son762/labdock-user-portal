@@ -119,7 +119,7 @@ export function ForgotPasswordForm() {
       <>
         {stepper(1)}
         <div className="w-full pt-8 sm:pt-10">
-          <h2 className="text-[32px] font-semibold leading-[43px] text-[var(--auth-ink)]">
+          <h2 className="text-[33px] font-semibold leading-[43px] text-[var(--auth-ink)]">
             {t("forgotPasswordTitle")}
           </h2>
           <p className="mt-2 text-base leading-6 text-[var(--auth-muted)]">{t("forgotPasswordPrompt")}</p>

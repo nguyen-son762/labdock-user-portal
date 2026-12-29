@@ -191,12 +191,12 @@ export function CartItemsTable({
                 <ProductPrice item={item} />
               </div>
               <label className="order-first min-w-0 text-xs text-[#73798f] md:order-none md:col-auto md:row-auto">
-                <span className="mb-1 block text-[11px] font-medium text-[#73798f] md:hidden">{t("quantity")}</span>
+                <span className="mb-1 block text-[12px] font-medium text-[#73798f] md:hidden">{t("quantity")}</span>
                 <QuantityInput item={item} pending={pending} onCommit={onQuantityChange} />
               </label>
             </div>
             <div className="col-span-2 col-start-2 row-start-2 min-w-0 md:col-auto md:row-auto">
-              <span className="mb-1 block text-[11px] font-medium text-[#73798f] md:hidden">{t("option")}</span>
+              <span className="mb-1 block text-[12px] font-medium text-[#73798f] md:hidden">{t("option")}</span>
               <Select
                 value={item.variantId ?? item.id}
                 disabled={pending}

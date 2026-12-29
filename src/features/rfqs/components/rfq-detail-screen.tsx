@@ -47,7 +47,7 @@ export function RfqDetailScreen({ rfqId }: { rfqId: string }) {
       {rfq ? (
         <div className="mt-3 space-y-5">
           <div className="flex flex-wrap items-center gap-4">
-            <h1 className="text-[32px] font-semibold leading-none text-[#0f3678] sm:text-[40px]">#{rfq.rfqNumber}</h1>
+            <h1 className="text-[33px] font-semibold leading-none text-[#0f3678] sm:text-[41px]">#{rfq.rfqNumber}</h1>
             <RfqStatusBadge status={rfq.status} />
           </div>
 

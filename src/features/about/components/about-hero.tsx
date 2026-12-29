@@ -17,7 +17,7 @@ export function AboutHero() {
       <div className="relative mx-auto h-full w-[calc(100%_-_40px)] max-w-[1240px] sm:w-[calc(100%_-_64px)] xl:w-[calc(100%_-_80px)]">
         <div className="relative z-10 flex w-full max-w-[472px] flex-col items-start pt-8">
           <Breadcrumbs items={[{ label: t("home"), href: "/" }, { label: t("title") }]} />
-          <h1 id="about-title" className="mt-3 text-[32px] font-semibold leading-none text-[#0f3678]">
+          <h1 id="about-title" className="mt-3 text-[33px] font-semibold leading-none text-[#0f3678]">
             {t("title")}
           </h1>
           <p className="mt-3 text-sm leading-5 text-[#051a50]">{t("subtitle")}</p>

@@ -139,7 +139,7 @@ export function SignupVerificationForm({
   return (
     <>
       <div className="w-full pt-8 sm:pt-10">
-        <h2 className="text-[32px] font-semibold leading-[43px] text-[var(--auth-ink)]">{title ?? t("verifyEmail")}</h2>
+        <h2 className="text-[33px] font-semibold leading-[43px] text-[var(--auth-ink)]">{title ?? t("verifyEmail")}</h2>
         <p className="mt-2 text-base leading-6 text-[#868da5]">{description ?? t("verificationDescription")}</p>
       </div>
       <Form {...form}>
@@ -159,7 +159,7 @@ export function SignupVerificationForm({
                       <div key={index} className="contents">
                         {index === 3 ? (
                           <span
-                            className="mx-0.5 text-[40px] font-medium leading-none text-[#d6d6d6] sm:mx-1 sm:text-[60px]"
+                            className="mx-0.5 text-[41px] font-medium leading-none text-[#d6d6d6] sm:mx-1 sm:text-[61px]"
                             aria-hidden="true"
                           >
                             -
@@ -179,7 +179,7 @@ export function SignupVerificationForm({
                           onKeyDown={(event) => handleOtpKeyDown(event, index, digit)}
                           onPaste={(event) => pasteOtp(event, index)}
                           className={cn(
-                            "size-[44px] rounded-xl p-1 text-center text-[28px] font-medium leading-none tracking-[-0.48px] text-[#051a50] shadow-[0_1px_2px_rgba(10,13,18,0.05)] sm:size-16 sm:text-[38px] lg:size-20 lg:text-5xl",
+                            "size-[44px] rounded-xl p-1 text-center text-[29px] font-medium leading-none tracking-[-0.48px] text-[#051a50] shadow-[0_1px_2px_rgba(10,13,18,0.05)] sm:size-16 sm:text-[39px] lg:size-20 lg:text-5xl",
                             isIncorrect && "border-2 border-[#f04438] focus-visible:ring-[#f04438]",
                             isExpired && "border-[1.5px] border-[#dc6803] opacity-45 focus-visible:ring-[#dc6803]",
                           )}

@@ -26,7 +26,7 @@ export function NewsFeed({
 
   return (
     <section aria-labelledby="latest-updates-heading">
-      <h2 id="latest-updates-heading" className="text-[32px] font-semibold leading-none text-[#0f3678]">
+      <h2 id="latest-updates-heading" className="text-[33px] font-semibold leading-none text-[#0f3678]">
         {t("latestUpdates")}
       </h2>
       <nav className="mt-4 flex flex-wrap gap-1" aria-label={t("filterCategories")}>

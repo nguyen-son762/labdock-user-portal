@@ -27,7 +27,7 @@ export function AboutCta() {
         height={364}
         className="absolute -top-7 right-0 h-[364px] w-[515px] opacity-50 mix-blend-lighten"
       />
-      <h2 id="about-cta-title" className="relative text-2xl font-semibold leading-tight text-white sm:text-[32px]">
+      <h2 id="about-cta-title" className="relative text-2xl font-semibold leading-tight text-white sm:text-[33px]">
         {t("cta")}
       </h2>
       <Button

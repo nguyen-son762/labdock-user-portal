@@ -121,7 +121,7 @@ export function OrderPeriodFilter({ value, period, onChange, onPeriodChange, lab
             type="button"
             variant="ghost"
             aria-label={label ?? t("filterByDate")}
-            className="h-full flex-1 justify-start gap-2 rounded-l-full rounded-r-none px-4 text-[13px] font-medium text-[#051a50] hover:bg-[#f3f8fc] sm:flex-none"
+            className="h-full flex-1 justify-start gap-2 rounded-l-full rounded-r-none px-4 text-[14px] font-medium text-[#051a50] hover:bg-[#f3f8fc] sm:flex-none"
           >
             <CalendarIcon className="size-5" aria-hidden="true" />
             <span className={cn(!value && "text-[#73798f]")}>
@@ -193,7 +193,7 @@ export function OrderPeriodFilter({ value, period, onChange, onPeriodChange, lab
       <Select value={period} onValueChange={handlePeriodChange}>
         <SelectTrigger
           aria-label={t("periodType")}
-          className="h-full w-[110px] gap-2 rounded-l-none rounded-r-full border-0 bg-transparent pl-4 pr-4 text-[13px] font-medium text-[#051a50] shadow-none [&>svg]:size-5 [&>svg]:opacity-100"
+          className="h-full w-[110px] gap-2 rounded-l-none rounded-r-full border-0 bg-transparent pl-4 pr-4 text-[14px] font-medium text-[#051a50] shadow-none [&>svg]:size-5 [&>svg]:opacity-100"
         >
           <SelectValue />
         </SelectTrigger>

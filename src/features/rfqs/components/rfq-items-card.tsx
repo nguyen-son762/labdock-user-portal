@@ -58,7 +58,7 @@ export function RfqItemsCard({ rfq }: { rfq: RfqDetail }) {
           <>
             <div className="hidden md:block">
               <Table className="border-b border-[#dde2e8] text-base text-[#051a50]">
-                <TableHeader className="bg-[#ecf0f3] [&_th]:h-[56px] [&_th]:border-r [&_th]:border-white [&_th]:px-8 [&_th]:text-[13px] [&_th]:font-medium [&_th]:text-[#051a50] [&_th:last-child]:border-0">
+                <TableHeader className="bg-[#ecf0f3] [&_th]:h-[56px] [&_th]:border-r [&_th]:border-white [&_th]:px-8 [&_th]:text-[14px] [&_th]:font-medium [&_th]:text-[#051a50] [&_th:last-child]:border-0">
                   <TableRow className="hover:bg-[#ecf0f3]">
                     <TableHead className="w-[36%]">{t("product")}</TableHead>
                     <TableHead className="w-[12.8%]">{t("unitPrice")}</TableHead>
@@ -123,7 +123,7 @@ export function RfqItemsCard({ rfq }: { rfq: RfqDetail }) {
             <dt>{t("subtotal")}</dt>
             <dd className="font-medium text-[#051a50]">{formatAmount(subtotal, rfq.currency)}</dd>
           </div>
-          <div className="flex justify-between gap-3 border-t border-[#dde2e8] pt-4 text-[28px] leading-9 text-[#051a50]">
+          <div className="flex justify-between gap-3 border-t border-[#dde2e8] pt-4 text-[29px] leading-9 text-[#051a50]">
             <dt className="font-medium">{t("grandTotal")}</dt>
             <dd className="font-semibold text-[#1f5fa8]">{formatAmount(total, rfq.currency)}</dd>
           </div>

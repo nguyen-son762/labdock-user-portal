@@ -7,7 +7,7 @@ export function TrustedPartners() {
   const t = useTranslations("About");
   return (
     <section className="rounded-lg bg-white p-4" aria-labelledby="trusted-partners-title">
-      <h2 id="trusted-partners-title" className="text-[28px] font-semibold leading-tight text-[#0f3678] sm:text-[32px]">
+      <h2 id="trusted-partners-title" className="text-[29px] font-semibold leading-tight text-[#0f3678] sm:text-[33px]">
         {t("partners")}
       </h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">

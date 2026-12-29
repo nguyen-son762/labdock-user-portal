@@ -34,7 +34,7 @@ export function SignupWelcome({ email }: { email: string }) {
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="mt-4 text-[28px] font-semibold leading-tight text-[var(--auth-ink)] outline-none sm:text-[32px] sm:leading-[43px]"
+        className="mt-4 text-[29px] font-semibold leading-tight text-[var(--auth-ink)] outline-none sm:text-[33px] sm:leading-[43px]"
       >
         {t("welcomeTitle")}
       </h2>

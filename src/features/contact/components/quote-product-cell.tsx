@@ -135,7 +135,7 @@ export function QuoteProductCell({ index }: { index: number }) {
                   </Command>
                 </PopoverContent>
               </Popover>
-              <FormMessage className="text-[10px]" />
+              <FormMessage className="text-[11px]" />
             </FormItem>
           )}
         />
@@ -161,12 +161,12 @@ export function QuoteProductCell({ index }: { index: number }) {
         </Button>
       </div>
       {productId && variantsQuery.isError ? (
-        <p role="alert" className="text-[10px] text-destructive">
+        <p role="alert" className="text-[11px] text-destructive">
           {t("variantsError")}
         </p>
       ) : null}
       {productId && variantsQuery.isSuccess && variants.length === 0 ? (
-        <p role="alert" className="text-[10px] text-destructive">
+        <p role="alert" className="text-[11px] text-destructive">
           {t("noVariants")}
         </p>
       ) : null}
@@ -194,7 +194,7 @@ export function QuoteProductCell({ index }: { index: number }) {
                   ))}
                 </SelectContent>
               </Select>
-              <FormMessage className="text-[10px]" />
+              <FormMessage className="text-[11px]" />
             </FormItem>
           )}
         />

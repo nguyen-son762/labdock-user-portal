@@ -80,7 +80,7 @@ export function QuoteProductsTable() {
                             onValueChange={({ value }) => field.onChange(value)}
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px]" />
+                        <FormMessage className="text-[11px]" />
                       </FormItem>
                     )}
                   />
@@ -99,7 +99,7 @@ export function QuoteProductsTable() {
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px]" />
+                        <FormMessage className="text-[11px]" />
                       </FormItem>
                     )}
                   />

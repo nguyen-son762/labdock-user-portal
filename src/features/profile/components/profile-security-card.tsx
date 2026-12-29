@@ -141,7 +141,7 @@ export function ProfileSecurityCard({
         </Form>
       ) : (
         <div className="grid grid-cols-2 gap-2 p-4 pt-6 text-sm text-[#051a50]">
-          <span className="text-[13px] text-[#73798f]">{t("password")}</span>
+          <span className="text-[14px] text-[#73798f]">{t("password")}</span>
           <span>••••••••</span>
           <span className="col-span-2">
             {t("lastChanged", {

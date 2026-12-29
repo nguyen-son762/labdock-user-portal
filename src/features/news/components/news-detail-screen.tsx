@@ -30,7 +30,7 @@ export function NewsDetailScreen({ article }: { article: ArticleDetail }) {
               {formatNewsDate(article.startDate, locale)}
             </time>
           </div>
-          <h1 className="text-[32px] font-semibold leading-[1.15] text-[#0f3678]">{article.title}</h1>
+          <h1 className="text-[33px] font-semibold leading-[1.15] text-[#0f3678]">{article.title}</h1>
         </div>
         <div className="relative mt-6 aspect-[2/1] min-h-[300px] overflow-hidden rounded-[20px] lg:h-[620px] lg:aspect-auto">
           <ArticleImage

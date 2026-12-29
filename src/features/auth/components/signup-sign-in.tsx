@@ -10,7 +10,7 @@ export function SignupSignIn({ pending, onRetry }: { pending: boolean; onRetry: 
 
   return (
     <div className="flex flex-col items-center gap-5 pt-8 text-center sm:pt-12">
-      <h2 className="text-[28px] font-semibold text-[var(--auth-ink)] sm:text-[32px]">
+      <h2 className="text-[29px] font-semibold text-[var(--auth-ink)] sm:text-[33px]">
         {pending ? t("loggingIn") : t("accountCreated")}
       </h2>
       {pending ? (
