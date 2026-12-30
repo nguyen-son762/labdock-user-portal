@@ -6,7 +6,7 @@ import { renderWithProviders } from "@/test/render-with-providers";
 import { AboutScreen } from "./about-screen";
 
 describe("AboutScreen", () => {
-  it("renders the About content, partner grid and product call to action", () => {
+  it("renders the About content and product call to action without the partner section", () => {
     renderWithProviders(<AboutScreen />);
 
     expect(screen.getByRole("heading", { level: 1, name: "About Labdock" })).toBeInTheDocument();
@@ -14,7 +14,8 @@ describe("AboutScreen", () => {
     expect(screen.getByText(/request a quotation for multiple products/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why choose Labdock?" })).toBeInTheDocument();
     expect(screen.getByText("Simplified Procurement Process")).toBeInTheDocument();
-    expect(screen.getAllByText("MediCore")).toHaveLength(6);
+    expect(screen.queryByRole("heading", { name: "Trusted by leading research institutions" })).not.toBeInTheDocument();
+    expect(screen.queryByText("MediCore")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Explore Products" })).toHaveAttribute("href", "/products");
   });
 

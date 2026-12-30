@@ -5,7 +5,6 @@ import { AboutCta } from "./about-cta";
 import { AboutHero } from "./about-hero";
 import { AboutNarrative } from "./about-narrative";
 import { AboutValues } from "./about-values";
-import { TrustedPartners } from "./trusted-partners";
 
 export function AboutScreen() {
   const t = useTranslations("About");
@@ -26,9 +25,8 @@ export function AboutScreen() {
           <AboutNarrative />
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-[50px]">
+        <div className="mt-12">
           <AboutValues />
-          <TrustedPartners />
         </div>
 
         <div className="mt-12">
