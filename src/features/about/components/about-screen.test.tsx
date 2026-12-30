@@ -10,8 +10,18 @@ describe("AboutScreen", () => {
     renderWithProviders(<AboutScreen />);
 
     expect(screen.getByRole("heading", { level: 1, name: "About Labdock" })).toBeInTheDocument();
+    expect(screen.getByText(/Labdock was developed by i-DNA Biotechnology/)).toBeInTheDocument();
+    expect(screen.getByText(/request a quotation for multiple products/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why choose Labdock?" })).toBeInTheDocument();
+    expect(screen.getByText("Simplified Procurement Process")).toBeInTheDocument();
     expect(screen.getAllByText("MediCore")).toHaveLength(6);
-    expect(screen.getByRole("link", { name: /Explore products/i })).toHaveAttribute("href", "/products");
+    expect(screen.getByRole("link", { name: "Explore Products" })).toHaveAttribute("href", "/products");
+  });
+
+  it("renders the revised introduction and call to action in Vietnamese", () => {
+    renderWithProviders(<AboutScreen />, { locale: "vi" });
+
+    expect(screen.getByText(/Labdock được phát triển bởi i-DNA Biotechnology/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tìm sản phẩm phù hợp cho nghiên cứu của bạn" })).toBeInTheDocument();
   });
 });

@@ -10,33 +10,25 @@ import { TrustedPartners } from "./trusted-partners";
 export function AboutScreen() {
   const t = useTranslations("About");
   return (
-    <div className="bg-[#f9fcff]">
+    <div className="bg-[#f9fafb]">
       <AboutHero />
       <div className="mx-auto w-[calc(100%_-_40px)] max-w-[1240px] pb-12 pt-8 sm:w-[calc(100%_-_64px)] xl:w-[calc(100%_-_80px)]">
-        <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,638px)_minmax(0,552px)] xl:gap-[50px]">
-          <div>
-            <div className="relative aspect-[638/560] overflow-hidden rounded-3xl">
-              <Image
-                src="/about/about-laboratory.png"
-                alt={t("imageAlt")}
-                fill
-                priority
-                sizes="(min-width: 1280px) 638px, calc(100vw - 40px)"
-                className="object-cover"
-              />
-            </div>
-            <div className="mt-6">
-              <AboutNarrative />
-            </div>
+        <div className="grid items-center gap-6 lg:grid-cols-[638fr_552fr] lg:gap-[50px]">
+          <div className="relative aspect-[638/440] overflow-hidden rounded-3xl">
+            <Image
+              src="/about/about-laboratory.png"
+              alt={t("imageAlt")}
+              fill
+              sizes="(min-width: 1320px) 638px, (min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
+          <AboutNarrative />
+        </div>
 
-          <div className="flex flex-col gap-6">
-            <div className="xl:min-h-[456px]">
-              <AboutNarrative />
-            </div>
-            <AboutValues />
-            <TrustedPartners />
-          </div>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-[50px]">
+          <AboutValues />
+          <TrustedPartners />
         </div>
 
         <div className="mt-12">
